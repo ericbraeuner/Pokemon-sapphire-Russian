@@ -1587,23 +1587,59 @@ void sub_80E9AD4(void)
 }
 
 #if LEARNER_DEMO
+static u8 *ShortenEasyChatDisplayWord(u8 *dest, const u8 *text, u8 maxWidth)
+{
+    u8 *cursor = dest;
+    u8 *lastFit = dest;
+
+    while (*text != EOS)
+    {
+        if (*text == EXT_CTRL_CODE_BEGIN)
+        {
+            u8 length = 1 + GetExtCtrlCodeLength(text[1]);
+            while (length--)
+                *cursor++ = *text++;
+            continue;
+        }
+
+        *cursor++ = *text++;
+        cursor[0] = CHAR_ELLIPSIS;
+        cursor[1] = EOS;
+        if (GetStringWidthInMenuWindow(dest) > maxWidth)
+            break;
+        lastFit = cursor;
+    }
+
+    *lastFit++ = CHAR_ELLIPSIS;
+    *lastFit++ = EXT_CTRL_CODE_BEGIN;
+    *lastFit++ = 7; // Restore the template font.
+    *lastFit = EOS;
+    return lastFit;
+}
+
 static u8 *CopyEasyChatDisplayWord(u8 *dest, u16 word, u16 available, u8 maxWidth, u16 paddingTiles)
 {
     const u8 *text = EasyChat_GetLearnerWord(word);
+    u8 *end;
 
-    if (text == NULL || StringLength(text) + 4 > available
-        || GetStringWidthInMenuWindow(text) > maxWidth)
+    if (text == NULL || StringLength(text) + 7 > available)
         return sub_80EB218(dest, word, paddingTiles);
 
-    dest = StringCopy(dest, text);
+    end = StringCopy(dest, text);
+    if (GetStringWidthInMenuWindow(dest) > maxWidth)
+    {
+        if (!paddingTiles)
+            return sub_80EB218(dest, word, paddingTiles);
+        end = ShortenEasyChatDisplayWord(dest, text, maxWidth);
+    }
     if (paddingTiles)
     {
-        *dest++ = EXT_CTRL_CODE_BEGIN;
-        *dest++ = 0x13;
-        *dest++ = paddingTiles * 8;
-        *dest = EOS;
+        *end++ = EXT_CTRL_CODE_BEGIN;
+        *end++ = 0x13;
+        *end++ = paddingTiles * 8;
+        *end = EOS;
     }
-    return dest;
+    return end;
 }
 
 static void CopyEasyChatPickerWord(u8 *dest, u16 word)
@@ -2454,25 +2490,13 @@ static void AddEasyChatAlphabetWord(u8 stockBucket, u16 word, u8 language)
 {
     extern const u8 gLearnerEasyChatAlphabet_ru[256];
     extern const u8 gLearnerEasyChatAlphabet_de[256];
-    u8 label[sizeof(gEasyChatStruct->unk9E14) - 3];
     u8 bucket = stockBucket;
     const u8 *text;
 
     if (language >= 1 && language <= 2)
     {
         text = EasyChat_GetLearnerWord(word);
-        if (text != NULL && StringLength(text) + 4 <= sizeof(label))
-        {
-            // A RAM copy skips the global ROM translation lookup during measurement.
-            StringCopy(label, text);
-            if (Text_GetStringWidthFromWindowTemplate(&gWindowTemplate_81E6D54, label) > 72)
-                text = NULL;
-        }
-        else
-        {
-            text = NULL;
-        }
-        if (text != NULL)
+        if (text != NULL && StringLength(text) + 7 <= sizeof(gEasyChatStruct->unk9E14) - 3)
         {
             while (*text == EXT_CTRL_CODE_BEGIN)
                 text += 1 + GetExtCtrlCodeLength(text[1]);

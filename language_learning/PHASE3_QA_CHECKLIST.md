@@ -488,6 +488,12 @@ In mGBA, both languages displayed the shadowed side labels and mode badge
 in letter mode. Russian showed РЕЖ., УДАЛ., and НАЗАД. German showed MOD.,
 LÖSCH., and ZURÜCK. The labels stayed within the panel.
 
+The next source update shortens translated labels with an ellipsis in
+fixed-width picker and phrase cells. The original word ID and the full
+translation used on the Trainer Card are preserved. The letter index
+includes these shortened labels under their translated initials. Check
+long labels in both languages in mGBA, including МЯГКАЯ ИГРУШКА in Hobbies.
+
 On the optimized build, mGBA's frame callback counted 37 frames for Russian
 and 46 for German from entering the editor callback to enabling the editor's
 display. These timings use an Oldale clerk routed to the profile editor in a

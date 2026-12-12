@@ -1318,8 +1318,12 @@ void sub_80E9620(u16 a, u16 b)
             else
             {
 #if LEARNER_DEMO
+                // Keep the last cell inside the right border of its frame.
+                u16 rightEdge = gEasyChatStruct->unk9 < 2 ? 27 : 26;
+                u8 width = min((rightEdge - r6) * 8, 88);
+
                 CopyEasyChatDisplayWord(gEasyChatStruct->unk9E14, gEasyChatStruct->unkC[r10],
-                                        sizeof(gEasyChatStruct->unk9E14), 88, 11);
+                                        sizeof(gEasyChatStruct->unk9E14), width, width / 8);
 #else
                 sub_80EB218(gEasyChatStruct->unk9E14, gEasyChatStruct->unkC[r10], 11);
 #endif

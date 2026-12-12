@@ -491,8 +491,13 @@ LÖSCH., and ZURÜCK. The labels stayed within the panel.
 The next source update shortens translated labels with an ellipsis in
 fixed-width picker and phrase cells. The original word ID and the full
 translation used on the Trainer Card are preserved. The letter index
-includes these shortened labels under their translated initials. Check
-long labels in both languages in mGBA, including МЯГКАЯ ИГРУШКА in Hobbies.
+includes these shortened labels under their translated initials. In mGBA,
+the right profile cell initially hid the ellipsis behind the frame. Capping
+the text at the frame's inner border displayed ДОБРО ПОЖА… in that cell.
+In the Russian letter picker, М showed МЯГКАЯ ИГРУ… and selecting it stored
+the original Hobbies word ID 0x1A24 in the editor. This used a disposable
+save and a test script that opens the normal profile editor. A long German
+label still needs a dedicated visual check.
 
 On the optimized build, mGBA's frame callback counted 37 frames for Russian
 and 46 for German from entering the editor callback to enabling the editor's

@@ -3,6 +3,7 @@
 #include <string>
 #include <cerrno>
 #include <cstring>
+#include <limits>
 
 char *ReadFileToBuffer(const char *filename, bool isStdin, long *size)
 {
@@ -26,22 +27,28 @@ char *ReadFileToBuffer(const char *filename, bool isStdin, long *size)
     std::size_t count;
 
     while ((count = std::fread(buffer + bufferOffset, 1, CHUNK_SIZE, fp)) != 0) {
-        if (!std::ferror(fp)) {
-            *size += count;
-
-            if (std::feof(fp)) {
-                break;
+        if (count > static_cast<std::size_t>(std::numeric_limits<long>::max() - *size)) {
+            FATAL_ERROR("Input file \"%s\" is too large to preprocess.", filename);
+        }
+        *size += count;
+        bufferOffset += count;
+        if (std::feof(fp) || std::ferror(fp)) {
+            break;
+        }
+        if (numAllocatedBytes - bufferOffset <= CHUNK_SIZE) {
+            // Large generated scripts otherwise reallocate for every chunk.
+            if (numAllocatedBytes > std::numeric_limits<std::size_t>::max() / 2) {
+                FATAL_ERROR("Input file \"%s\" is too large to preprocess.", filename);
             }
-
-            numAllocatedBytes += CHUNK_SIZE;
-            bufferOffset += CHUNK_SIZE;
+            numAllocatedBytes *= 2;
             buffer = (char *)realloc(buffer, numAllocatedBytes);
             if (buffer == NULL) {
                 FATAL_ERROR("Failed to allocate memory to process file \"%s\"!", filename);
             }
-        } else {
-            FATAL_ERROR("Failed to read \"%s\". (error: %s)", filename, std::strerror(errno));
         }
+    }
+    if (std::ferror(fp)) {
+        FATAL_ERROR("Failed to read \"%s\". (error: %s)", filename, std::strerror(errno));
     }
 
     buffer[*size] = 0;

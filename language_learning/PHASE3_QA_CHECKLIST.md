@@ -496,8 +496,9 @@ the right profile cell initially hid the ellipsis behind the frame. Capping
 the text at the frame's inner border displayed ДОБРО ПОЖА… in that cell.
 In the Russian letter picker, М showed МЯГКАЯ ИГРУ… and selecting it stored
 the original Hobbies word ID 0x1A24 in the editor. This used a disposable
-save and a test script that opens the normal profile editor. A long German
-label still needs a dedicated visual check.
+save and a test script that opens the normal profile editor. In the same
+fixture, the German PLÜSCHPUPPEN fit in full in the right profile cell and
+under P in the picker. Selecting it also preserved word ID 0x1A24.
 
 On the optimized build, mGBA's frame callback counted 37 frames for Russian
 and 46 for German from entering the editor callback to enabling the editor's

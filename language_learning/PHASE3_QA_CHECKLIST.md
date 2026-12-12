@@ -483,6 +483,10 @@ With the graphics loaded in mGBA, the editor showed Russian category and
 letter mode badges and the German A–Z badge and action row. The white side
 labels were hard to read against the light panel, so the generator now
 restores the stock shadow color under the localized lettering.
+The clean build for d8a194401 matched the contrast preview byte for byte.
+In mGBA, both languages displayed the shadowed side labels and mode badge
+in letter mode. Russian showed РЕЖ., УДАЛ., and НАЗАД. German showed MOD.,
+LÖSCH., and ZURÜCK. The labels stayed within the panel.
 
 On the optimized build, mGBA's frame callback counted 37 frames for Russian
 and 46 for German from entering the editor callback to enabling the editor's

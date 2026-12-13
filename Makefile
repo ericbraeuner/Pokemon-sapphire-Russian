@@ -140,6 +140,7 @@ build/learner_demo/lesson.s: language_learning/tools/graphic_labels.py language_
 build/learner_demo/lesson.s: graphics/interface/wordgroup_frame.png graphics/interface/wordgroup_indicator.png
 build/learner_demo/lesson.s: graphics/pokedex/menu.png graphics/pokedex/menu2.png graphics/interface/party_menu_misc.png
 build/learner_demo/lesson.s: language_learning/tools/easy_chat.py language_learning/easy_chat_ru.json $(wildcard src/data/text/easy_chat/groups/*/words.h)
+build/learner_demo/lesson.s: language_learning/species_names_ru.json src/data/text/species_names_de.h include/constants/species.h include/pokedex.h
 
 # NODEP learner builds still need to notice changes to this directly included C file.
 $(BUILD_DIR)/src/main_menu.o: src/learner_intro.inc

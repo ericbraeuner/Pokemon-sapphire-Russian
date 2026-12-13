@@ -4484,7 +4484,20 @@ const u8 *LearnerDexSpeciesName(u16 dexNum, const u8 *fallback)
     case NATIONAL_DEX_HORSEA: return LEARNER_UI(Learner_GetLanguage(), HorseaName);
     case NATIONAL_DEX_SEADRA: return LEARNER_UI(Learner_GetLanguage(), SeadraName);
     case NATIONAL_DEX_KINGDRA: return LEARNER_UI(Learner_GetLanguage(), KingdraName);
-    default: return fallback;
+    default:
+    {
+        extern const u8 *const gLearnerNationalSpeciesNames[NATIONAL_DEX_COUNT + 1][2];
+        u8 language = Learner_GetLanguage();
+
+        if (dexNum <= NATIONAL_DEX_COUNT && language >= 1 && language <= 2)
+        {
+            const u8 *name = gLearnerNationalSpeciesNames[dexNum][language - 1];
+
+            if (name != NULL)
+                return name;
+        }
+        return fallback;
+    }
     }
 }
 

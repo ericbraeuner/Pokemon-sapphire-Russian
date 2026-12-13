@@ -3543,6 +3543,19 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(993, sum(len(group) for group in words.values()))
         self.assertTrue(all(word.strip() for group in words.values() for word in group))
 
+    def test_easy_chat_uses_localized_national_species_and_moves(self):
+        parts = ui.national_species_names(self.russian, self.latin, self.glyphs)
+        table = parts[-1].splitlines()[2:]
+        self.assertEqual(387, len(table))
+        self.assertEqual('\t.4byte LearnerNationalName_ru_1, LearnerNationalName_de_1', table[1])
+        self.assertEqual('\t.4byte 0, LearnerNationalName_de_25', table[25])
+        self.assertTrue(all('LearnerNationalName_de_' in row for row in table[1:]))
+        move_source = (demo.ROOT / 'src/data/text/move_names_en.h').read_text()
+        moves = set(re.findall(r'\[(MOVE_\w+)\]', move_source)) - {'MOVE_NONE'}
+        battle_names = validate.load(demo.ROOT / 'language_learning/battle_names.json')
+        self.assertEqual(354, len(moves))
+        self.assertTrue(moves.issubset(battle_names))
+
     def test_easy_chat_alphabet_uses_the_localized_letter_keys(self):
         output = easy_chat.alphabet_data(self.russian, self.latin, self.glyphs)
         for tag, mapping, groups in (

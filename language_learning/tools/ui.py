@@ -2,6 +2,43 @@
 import re
 import build_demo as demo
 
+def national_species_names(russian, latin, glyphs):
+    root = demo.ROOT
+    names_ru = demo.validate.load(root / 'language_learning/species_names_ru.json')
+    source = (root / 'src/data/text/species_names_de.h').read_text(encoding='utf-8')
+    names_de = dict(re.findall(r'\[SPECIES_(\w+)\]\s*=\s*_\("([^"]+)"\)', source))
+    constants = (root / 'include/constants/species.h').read_text()
+    count_header = (root / 'include/pokedex.h').read_text()
+    count = int(re.search(r'^#define NATIONAL_DEX_COUNT (\d+)$', count_header, re.MULTILINE)[1])
+    dex = {int(number): name for name, number in re.findall(
+        r'^#define NATIONAL_DEX_(\w+) (\d+)$', constants, re.MULTILINE)
+        if 1 <= int(number) <= count}
+    if set(dex) != set(range(1, count + 1)) or not set(dex.values()) <= names_de.keys():
+        raise ValueError('National Pokédex count and German species names disagree')
+    if not names_ru.keys() <= set(dex.values()):
+        raise ValueError('Unknown species in Russian National Pokédex names')
+
+    parts = []
+    pointers = ['\t.4byte 0, 0\n']
+    for number in range(1, count + 1):
+        name = dex[number]
+        labels = []
+        for tag, text, mapping, bitmap, font in (
+            ('ru', names_ru.get(name), russian, glyphs, 0),
+            ('de', names_de[name], latin, {}, 3),
+        ):
+            if text is None:
+                labels.append('0')
+                continue
+            if len(demo.wrap(text, mapping, bitmap, 88)) != 1:
+                raise ValueError(f'Species name too wide: {name}/{tag}')
+            label = f'LearnerNationalName_{tag}_{number}'
+            parts.append(demo.assembly_bytes(label, demo.message([text], mapping, bitmap, font, 88)))
+            labels.append(label)
+        pointers.append('\t.4byte ' + ', '.join(labels) + '\n')
+    parts.append('\t.balign 4\ngLearnerNationalSpeciesNames::\n' + ''.join(pointers))
+    return parts
+
 def machine_items():
     constants = (demo.ROOT / 'include/constants/items.h').read_text()
     machines = re.findall(r'^#define (ITEM_(?:TM|HM)\d{2}_[A-Z0-9_]+) \d+$',
@@ -25,7 +62,7 @@ def machine_items():
 
 def generate(russian, latin, glyphs):
     entries = demo.validate.load(demo.ROOT / 'language_learning/ui.json')
-    parts = []
+    parts = national_species_names(russian, latin, glyphs)
     for name, languages in entries.items():
         if not re.fullmatch('[A-Za-z]+', name) or set(languages) != {'ru', 'de'}:
             raise ValueError('Invalid UI key or missing translation')

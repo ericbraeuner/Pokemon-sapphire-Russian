@@ -1252,6 +1252,7 @@ static u8 sub_808F284(struct PokedexListItem *, u8);
 #if LEARNER_DEMO
 static const u8 *LearnerDexCategory(u16 dexNum, const u8 *fallback);
 static const u8 *LearnerDexDescription(u16 dexNum, u8 page, const u8 *fallback);
+static void PrintLearnerDexMeasurements(u16 dexNum, bool8 owned);
 #endif
 static void Task_InitPageScreenMultistep(u8 taskId);
 static void Task_PageScreenProcessInput(u8 taskId);
@@ -3017,8 +3018,12 @@ static void Task_InitPageScreenMultistep(u8 taskId)
             PrintEntryScreenDexNum(sPokedexListItem->dexNum, 0xD, 3);
         PrintEntryScreenSpeciesName(sPokedexListItem->dexNum, 0x10, 3);
         Menu_PrintText(DexLearnerText(gDexText_UnknownPoke), CATEGORY_LEFT, 5);
+#if LEARNER_DEMO
+        PrintLearnerDexMeasurements(sPokedexListItem->dexNum, sPokedexListItem->owned);
+#else
         Menu_PrintText(gDexText_UnknownHeight, 16, 7);
         Menu_PrintText(gDexText_UnknownWeight, 16, 9);
+#endif
         if (sPokedexListItem->owned)
         {
             UnusedPrintMonName(
@@ -3028,8 +3033,10 @@ static void Task_InitPageScreenMultistep(u8 taskId)
                 gPokedexEntries[sPokedexListItem->dexNum].categoryName,
 #endif
                 CATEGORY_LEFT, 5);
+#if !LEARNER_DEMO
             sub_8091458(gPokedexEntries[sPokedexListItem->dexNum].height, 16, 7);
             sub_8091564(gPokedexEntries[sPokedexListItem->dexNum].weight, 16, 9);
+#endif
             Menu_PrintText(
 #if LEARNER_DEMO
                 LearnerDexDescription(sPokedexListItem->dexNum, 0, gPokedexEntries[sPokedexListItem->dexNum].descriptionPage1),
@@ -3934,8 +3941,12 @@ static void sub_8090750(u8 taskId)
             PrintEntryScreenDexNum(dexNum, 13, 3);
         PrintEntryScreenSpeciesName(dexNum, 16, 3);
         Menu_PrintText(DexLearnerText(gDexText_UnknownPoke), CATEGORY_LEFT, 5);
+#if LEARNER_DEMO
+        PrintLearnerDexMeasurements(dexNum, TRUE);
+#else
         Menu_PrintText(gDexText_UnknownHeight, 16, 7);
         Menu_PrintText(gDexText_UnknownWeight, 16, 9);
+#endif
         UnusedPrintMonName(
 #if LEARNER_DEMO
             LearnerDexCategory(dexNum, gPokedexEntries[dexNum].categoryName),
@@ -3943,8 +3954,10 @@ static void sub_8090750(u8 taskId)
             gPokedexEntries[dexNum].categoryName,
 #endif
             CATEGORY_LEFT, 5);
+#if !LEARNER_DEMO
         sub_8091458(gPokedexEntries[dexNum].height, 16, 7);
         sub_8091564(gPokedexEntries[dexNum].weight, 16, 9);
+#endif
         Menu_PrintText(
 #if LEARNER_DEMO
             LearnerDexDescription(dexNum, 0, gPokedexEntries[dexNum].descriptionPage1),
@@ -5179,6 +5192,58 @@ void UnusedPrintDecimalNum(u16 arg0, u8 left, u8 top) {
     buffer[r6++] = EOS;
     buffer[2] = offset;
     Menu_PrintText(buffer, left, top);
+}
+#endif
+
+#if LEARNER_DEMO
+extern const u8 LearnerUI_ru_DexHeightShort[], LearnerUI_de_DexHeightShort[];
+extern const u8 LearnerUI_ru_DexWeightShort[], LearnerUI_de_DexWeightShort[];
+extern const u8 LearnerUI_ru_DexMetreUnit[], LearnerUI_de_DexMetreUnit[];
+extern const u8 LearnerUI_ru_DexKilogramUnit[], LearnerUI_de_DexKilogramUnit[];
+
+static void PrintLearnerDexMetric(u16 value, bool8 known, const u8 *unit, u8 row)
+{
+    u8 text[24];
+    u8 *end;
+
+    if (known)
+    {
+        end = ConvertIntToDecimalStringN(text, value / 10, STR_CONV_MODE_LEFT_ALIGN, 4);
+        *end++ = CHAR_COMMA;
+        *end++ = CHAR_0 + value % 10;
+    }
+    else
+    {
+        end = text;
+        *end++ = CHAR_QUESTION_MARK;
+        *end++ = CHAR_COMMA;
+        *end++ = CHAR_QUESTION_MARK;
+    }
+    *end++ = CHAR_SPACE;
+    StringCopy(end, unit);
+    Menu_PrintText(text, 16, row);
+}
+
+static void PrintLearnerDexMeasurements(u16 dexNum, bool8 owned)
+{
+    u8 language = Learner_GetLanguage();
+
+    if (language < 1 || language > 2)
+    {
+        Menu_PrintText(gDexText_UnknownHeight, 16, 7);
+        Menu_PrintText(gDexText_UnknownWeight, 16, 9);
+        if (owned)
+        {
+            sub_8091458(gPokedexEntries[dexNum].height, 16, 7);
+            sub_8091564(gPokedexEntries[dexNum].weight, 16, 9);
+        }
+        return;
+    }
+
+    Menu_PrintText(LEARNER_UI(language, DexHeightShort), 13, 7);
+    Menu_PrintText(LEARNER_UI(language, DexWeightShort), 13, 9);
+    PrintLearnerDexMetric(gPokedexEntries[dexNum].height, owned, LEARNER_UI(language, DexMetreUnit), 7);
+    PrintLearnerDexMetric(gPokedexEntries[dexNum].weight, owned, LEARNER_UI(language, DexKilogramUnit), 9);
 }
 #endif
 

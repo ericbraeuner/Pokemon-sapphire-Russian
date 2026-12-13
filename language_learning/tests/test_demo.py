@@ -1345,6 +1345,7 @@ class LessonTests(unittest.TestCase):
     def test_early_pokedex_entries_are_bilingual_and_fit(self):
         entries = validate.load(demo.ROOT / 'language_learning/ui.json')
         national_names = validate.load(demo.ROOT / 'language_learning/species_names_ru.json')
+        dex_symbols = {'NidoranF': 'NIDORAN_F', 'NidoranM': 'NIDORAN_M'}
         species = tuple(sorted(name[:-10] for name in entries if name.endswith('DexPageOne')))
         self.assertGreaterEqual(len(species), 74)
         for name in species:
@@ -1354,23 +1355,24 @@ class LessonTests(unittest.TestCase):
                 self.assertLessEqual(len(demo.encode(entries[name + 'Name']['ru'], self.russian)), 10)
                 self.assertLessEqual(len(demo.encode(entries[name + 'Name']['de'], self.latin)), 10)
             else:
-                self.assertIn(name.upper(), national_names)
+                self.assertIn(dex_symbols.get(name, name.upper()), national_names)
             for page in ('DexPageOne', 'DexPageTwo'):
                 for tag, mapping, glyphs in [('ru', self.russian, self.glyphs), ('de', self.latin, {})]:
                     self.assertLessEqual(len(demo.wrap(entries[name + page][tag], mapping, glyphs, 152)), 3)
         code = (demo.ROOT / 'src/pokedex.c').read_text()
         for name in species:
-            self.assertIn('NATIONAL_DEX_' + name.upper(), code)
+            self.assertIn('NATIONAL_DEX_' + dex_symbols.get(name, name.upper()), code)
             self.assertIn(name + 'DexPageOne', code)
             self.assertIn(name + 'DexPageTwo', code)
 
     def test_pokedex_categories_fit_with_pokemon_suffix(self):
         entries = validate.load(demo.ROOT / 'language_learning/ui.json')
+        dex_symbols = {'NidoranF': 'NIDORAN_F', 'NidoranM': 'NIDORAN_M'}
         species = tuple(name[:-4] for name in entries if name.endswith('Kind'))
         self.assertGreaterEqual(len(species), 104)
         code = (demo.ROOT / 'src/pokedex.c').read_text()
         for name in species:
-            self.assertIn('NATIONAL_DEX_' + name.upper(), code)
+            self.assertIn('NATIONAL_DEX_' + dex_symbols.get(name, name.upper()), code)
             self.assertIn(name + 'Kind', code)
             for tag, mapping, glyphs in [('ru', self.russian, self.glyphs), ('de', self.latin, {})]:
                 self.assertLessEqual(len(demo.encode(entries[name + 'Kind'][tag], mapping)), 16)
@@ -1394,7 +1396,7 @@ class LessonTests(unittest.TestCase):
         for tag in ('ru', 'de'):
             descriptions = [value[tag] for key, value in entries.items()
                             if key.endswith(('DexPageOne', 'DexPageTwo'))]
-            self.assertGreaterEqual(len(descriptions), 492)
+            self.assertGreaterEqual(len(descriptions), 538)
             self.assertEqual(len(descriptions), len(set(descriptions)))
             for description in descriptions:
                 self.assertTrue(description.endswith(('.', '!', '?')), description)

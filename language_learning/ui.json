@@ -1011,6 +1011,75 @@
   ,"AbilityShellArmor":{"ru":"БРОНЕПАНЦИРЬ","de":"PANZERHAUT"},"AbilityShellArmorDesc":{"ru":"Нет критических атак.","de":"Keine Volltreffer."}
   ,"AbilityCacophony":{"ru":"КАКОФОНИЯ","de":"KAKOPHONY"},"AbilityCacophonyDesc":{"ru":"Даёт иммунитет к звуку.","de":"Immun gegen Lärm."}
   ,"AbilityAirLock":{"ru":"ВОЗДУШНЫЙ ЗАМОК","de":"KLIMASCHUTZ"},"AbilityAirLockDesc":{"ru":"Убирает эффекты погоды.","de":"Stoppt Wetter."}
+  ,"NidoranFKind":{"ru":"Ядовитый шип","de":"Giftdorn"}
+  ,"NidoranFDexPageOne":{"ru":"Нидоран прячется в высокой траве.","de":"Nidoran versteckt sich im hohen Gras."}
+  ,"NidoranFDexPageTwo":{"ru":"При опасности её защищают шипы.","de":"Bei Gefahr schützen sie ihre Stacheln."}
+  ,"NidorinaKind":{"ru":"Ядовитый шип","de":"Giftdorn"}
+  ,"NidorinaDexPageOne":{"ru":"Нидорина наблюдает за детёнышами.","de":"Nidorina behält ihre Jungen im Blick."}
+  ,"NidorinaDexPageTwo":{"ru":"В укрытии она прижимает шипы.","de":"Im Versteck legt es die Stacheln an."}
+  ,"NidoqueenKind":{"ru":"Броня","de":"Panzer"}
+  ,"NidoqueenDexPageOne":{"ru":"Нидоквин закрывает вход в нору.","de":"Nidoqueen versperrt den Eingang zum Bau."}
+  ,"NidoqueenDexPageTwo":{"ru":"Её тело покрыто твёрдой бронёй.","de":"Ihr Körper ist von einem Panzer bedeckt."}
+  ,"NidoranMKind":{"ru":"Ядовитый шип","de":"Giftdorn"}
+  ,"NidoranMDexPageOne":{"ru":"Нидоран поворачивает большие уши.","de":"Nidoran dreht seine großen Ohren."}
+  ,"NidoranMDexPageTwo":{"ru":"На лбу у него ядовитый рог.","de":"Auf der Stirn sitzt ein giftiges Horn."}
+  ,"NidorinoKind":{"ru":"Ядовитый шип","de":"Giftdorn"}
+  ,"NidorinoDexPageOne":{"ru":"Нидорино резко бросается вперёд.","de":"Nidorino stürmt plötzlich los."}
+  ,"NidorinoDexPageTwo":{"ru":"Он защищается крепким рогом.","de":"Es wehrt sich mit seinem harten Horn."}
+  ,"NidokingKind":{"ru":"Броня","de":"Panzer"}
+  ,"NidokingDexPageOne":{"ru":"Нидокинг размахивает мощным хвостом.","de":"Nidoking schwingt seinen kräftigen Schweif."}
+  ,"NidokingDexPageTwo":{"ru":"Он легко сдвигает камни с пути.","de":"Es schiebt Steine mühelos aus dem Weg."}
+  ,"PonytaKind":{"ru":"Конь","de":"Pferd"}
+  ,"PonytaDexPageOne":{"ru":"Понита учится бегать по равнине.","de":"Ponita lernt in der Ebene zu laufen."}
+  ,"PonytaDexPageTwo":{"ru":"На бегу его грива ярко пылает.","de":"Beim Laufen lodert seine Mähne."}
+  ,"RapidashKind":{"ru":"Конь","de":"Pferd"}
+  ,"RapidashDexPageOne":{"ru":"Рапидаш быстро набирает скорость.","de":"Gallopa wird im Galopp rasch schneller."}
+  ,"RapidashDexPageTwo":{"ru":"На скаку за ним тянется пламя.","de":"Im Galopp zieht es Flammen hinter sich her."}
+  ,"SlowpokeKind":{"ru":"Ленивец","de":"Trantüte"}
+  ,"SlowpokeDexPageOne":{"ru":"Слоупок сидит у самого берега.","de":"Flegmon sitzt direkt am Ufer."}
+  ,"SlowpokeDexPageTwo":{"ru":"Он замечает поклёвку с опозданием.","de":"Es merkt erst spät, wenn etwas anbeißt."}
+  ,"SlowbroKind":{"ru":"Рак-отшельник","de":"Einsiedler"}
+  ,"SlowbroDexPageOne":{"ru":"Слоубро ходит с раковиной на хвосте.","de":"Lahmus trägt eine Muschel am Schweif."}
+  ,"SlowbroDexPageTwo":{"ru":"Он ищет пищу на мелководье.","de":"Im flachen Wasser sucht es nach Futter."}
+  ,"FarfetchdKind":{"ru":"Дикая утка","de":"Wildente"}
+  ,"FarfetchdDexPageOne":{"ru":"Фарфетч носит с собой стебель.","de":"Porenta trägt immer eine Stange bei sich."}
+  ,"FarfetchdDexPageTwo":{"ru":"Он защищается ею, как палкой.","de":"Es wehrt sich damit wie mit einem Stock."}
+  ,"SeelKind":{"ru":"Тюлень","de":"Seehund"}
+  ,"SeelDexPageOne":{"ru":"Сил плавает в холодной воде.","de":"Jurob schwimmt in kaltem Wasser."}
+  ,"SeelDexPageTwo":{"ru":"Толстый слой жира сохраняет тепло.","de":"Eine dicke Fettschicht hält es warm."}
+  ,"DewgongKind":{"ru":"Дюгонь","de":"Seekuh"}
+  ,"DewgongDexPageOne":{"ru":"Дьюгонг плывёт подо льдом.","de":"Jugong schwimmt unter dem Eis."}
+  ,"DewgongDexPageTwo":{"ru":"Его светлая шкура сливается со снегом.","de":"Sein weißes Fell fällt im Schnee kaum auf."}
+  ,"ShellderKind":{"ru":"Двустворка","de":"Muschel"}
+  ,"ShellderDexPageOne":{"ru":"Шеллдер плотно закрывает раковину.","de":"Muschas schließt seine Schale fest."}
+  ,"ShellderDexPageTwo":{"ru":"Даже в укрытии виден его язык.","de":"Selbst im Versteck sieht man seine Zunge."}
+  ,"CloysterKind":{"ru":"Двустворка","de":"Muschel"}
+  ,"CloysterDexPageOne":{"ru":"Клойстер защищён толстой раковиной.","de":"Austos schützt sich mit seiner dicken Schale."}
+  ,"CloysterDexPageTwo":{"ru":"Шипы на ней отпугивают врагов.","de":"Ihre Stacheln schrecken Feinde ab."}
+  ,"GastlyKind":{"ru":"Газ","de":"Gas"}
+  ,"GastlyDexPageOne":{"ru":"Гастли плывёт в ночном тумане.","de":"Nebulak schwebt durch den Nachtnebel."}
+  ,"GastlyDexPageTwo":{"ru":"Сильный ветер разгоняет газ вокруг него.","de":"Starker Wind verweht das Gas um es herum."}
+  ,"HaunterKind":{"ru":"Газ","de":"Gas"}
+  ,"HaunterDexPageOne":{"ru":"Хонтер скрывается в тёмных углах.","de":"Alpollo versteckt sich in dunklen Ecken."}
+  ,"HaunterDexPageTwo":{"ru":"Он может пройти сквозь стену.","de":"Es kann durch Wände schweben."}
+  ,"GengarKind":{"ru":"Тень","de":"Schatten"}
+  ,"GengarDexPageOne":{"ru":"Генгар прячется в чужой тени.","de":"Gengar versteckt sich in fremden Schatten."}
+  ,"GengarDexPageTwo":{"ru":"Рядом с ним воздух холодеет.","de":"In seiner Nähe wird die Luft kälter."}
+  ,"OnixKind":{"ru":"Каменная змея","de":"Fels"}
+  ,"OnixDexPageOne":{"ru":"Оникс прокладывает ходы в скале.","de":"Onix gräbt Gänge durch Fels."}
+  ,"OnixDexPageTwo":{"ru":"Камни на его теле трутся друг о друга.","de":"Die Steine seines Körpers reiben aneinander."}
+  ,"DrowzeeKind":{"ru":"Гипноз","de":"Hypnose"}
+  ,"DrowzeeDexPageOne":{"ru":"Дроузи чует, когда кто-то спит.","de":"Traumato spürt, wenn jemand schläft."}
+  ,"DrowzeeDexPageTwo":{"ru":"Сны служат ему пищей.","de":"Träume dienen ihm als Nahrung."}
+  ,"HypnoKind":{"ru":"Гипноз","de":"Hypnose"}
+  ,"HypnoDexPageOne":{"ru":"Гипно держит в руке маятник.","de":"Hypno hält ein Pendel in der Hand."}
+  ,"HypnoDexPageTwo":{"ru":"Его движение навевает сон.","de":"Die Bewegung macht schläfrig."}
+  ,"KrabbyKind":{"ru":"Краб","de":"Krabbe"}
+  ,"KrabbyDexPageOne":{"ru":"Крабби выкапывает ямку в песке.","de":"Krabby gräbt eine Mulde in den Sand."}
+  ,"KrabbyDexPageTwo":{"ru":"На берегу его защищают клешни.","de":"Am Ufer schützen es seine Scheren."}
+  ,"KinglerKind":{"ru":"Краб","de":"Krabbe"}
+  ,"KinglerDexPageOne":{"ru":"Кинглер машет большой клешнёй.","de":"Kingler winkt mit seiner großen Schere."}
+  ,"KinglerDexPageTwo":{"ru":"Эта клешня тяжёлая и очень сильная.","de":"Diese Schere ist schwer und sehr kräftig."}
   ,"ClefairyKind":{"ru":"Фея","de":"Fee"}
   ,"ClefairyDexPageOne":{"ru":"Клефейри выходит в лунную ночь.","de":"Piepi kommt in mondhellen Nächten hervor."}
   ,"ClefairyDexPageTwo":{"ru":"На поляне он танцует с друзьями.","de":"Auf der Lichtung tanzt es mit Freunden."}

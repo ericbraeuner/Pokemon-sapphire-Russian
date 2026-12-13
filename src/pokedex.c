@@ -2265,7 +2265,11 @@ static void CreateCaughtBall(u16 owned, u8 x, u8 y, u16 screenBase)
 
 static u8 CreateMonName(u16 num, u8 b, u8 c)
 {
+#if LEARNER_DEMO
+    u8 text[40];
+#else
     u8 text[POKEMON_NAME_LENGTH + (MODERN ? 1 : 0)];
+#endif
     u8 i;
 #if LEARNER_DEMO
     const u8 *translated;
@@ -2279,10 +2283,41 @@ static u8 CreateMonName(u16 num, u8 b, u8 c)
     translated = LearnerDexSpeciesName(num, NULL);
     if (translated)
     {
-        for (i = 0; translated[i] != EOS && i < POKEMON_NAME_LENGTH; i++)
-            text[i] = translated[i];
+        u8 *end = StringCopy(text, translated);
+
+        if (GetStringWidthInMenuWindow(text) > 60)
+        {
+            u8 *cursor = text;
+            u8 *lastFit = text;
+
+            // Reserve room for the ellipsis and keep font controls intact.
+            while (cursor < end)
+            {
+                u8 next;
+
+                if (*cursor == EXT_CTRL_CODE_BEGIN)
+                {
+                    cursor += 1 + GetExtCtrlCodeLength(cursor[1]);
+                    continue;
+                }
+                cursor++;
+                next = *cursor;
+                cursor[0] = CHAR_ELLIPSIS;
+                cursor[1] = EOS;
+                if (GetStringWidthInMenuWindow(text) > 60)
+                    break;
+                cursor[0] = next;
+                cursor[1] = translated[cursor - text + 1];
+                lastFit = cursor;
+            }
+            *lastFit++ = CHAR_ELLIPSIS;
+            *lastFit++ = EXT_CTRL_CODE_BEGIN;
+            *lastFit++ = 7;
+            *lastFit = EOS;
+            end = lastFit;
+        }
         Menu_PrintTextPixelCoords(text, (b - 0x11) * 8 + 0xFC, c * 8, 0);
-        return i;
+        return end - text;
     }
 #endif
     num = NationalPokedexNumToSpecies(num);
@@ -4967,11 +5002,9 @@ static u8 PrintCryScreenSpeciesName(u16 num, u8 b, u8 c, u8 d)
         const u8 *translated = LearnerDexSpeciesName(num, NULL);
         if (translated)
         {
-            for (i = 0; translated[i] != EOS && i < 10; i++)
-                end[i] = translated[i];
-            end[i] = EOS;
+            u8 *nameEnd = StringCopy(end, translated);
             Menu_PrintText(str, b, c);
-            return i;
+            return nameEnd - end;
         }
     }
 #endif

@@ -467,6 +467,13 @@ ABWESEND and AKZEPTIEREN. Choosing ABWESEND updated the first word in the
 profile. The profile heading, help text, and several button labels still
 appeared in English. This check did not write an in-game save.
 
+The Russian species-name fixture used a copied save with National Pokédex
+access and Bulbasaur's seen and caught flags set in RAM. Easy Chat displayed
+БУЛЬБАЗАВР and НИДОРАН♀, including the female symbol. The Pokédex list exposed
+a separate limit that counted font-control bytes as letters. The renderer
+now measures the full name in pixels and shortens names that exceed the
+list column. The updated list and cry screen need a follow-up visual check.
+
 The subsequent source update adds Russian and German for the dynamic editor
 headings, help lines, and confirmation prompts. The generated strings fit
 their configured widths, including prompts that join two strings on one line.

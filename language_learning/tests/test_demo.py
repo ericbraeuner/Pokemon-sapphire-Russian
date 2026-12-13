@@ -1401,6 +1401,17 @@ class LessonTests(unittest.TestCase):
                 self.assertEqual(description.strip(), description)
                 self.assertNotIn('  ', description)
 
+    def test_pokedex_page_badge_keeps_both_digit_tiles(self):
+        from PIL import Image
+
+        with Image.open(demo.ROOT / 'graphics/pokedex/menu.png') as stock:
+            for language in ('ru', 'de'):
+                sheet = graphic_labels.render('dex_main', language)
+                self.assertNotEqual(stock.crop((132, 56, 151, 62)).tobytes(),
+                                    sheet.crop((132, 56, 151, 62)).tobytes())
+                self.assertEqual(stock.crop((152, 56, 168, 64)).tobytes(),
+                                 sheet.crop((152, 56, 168, 64)).tobytes())
+
     def test_oldale_dialogues_cover_all_local_text(self):
         import re
         entries = {entry['base_symbol'] for entry in opening.load()['dialogues']}

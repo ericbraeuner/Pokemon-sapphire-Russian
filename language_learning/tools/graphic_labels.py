@@ -69,7 +69,7 @@ def glyph(char, latin, cyrillic, font):
             for y in range(13)]
 
 
-def small_glyph(char, latin, cyrillic, font):
+def small_glyph(char, latin, cyrillic, font, preserve_width=False):
     if char == ' ':
         return [[0] * 2 for _ in range(7)]
     if char in cyrillic:
@@ -86,11 +86,31 @@ def small_glyph(char, latin, cyrillic, font):
     if bounds is None:
         raise ValueError(f'No small bitmap for {char!r}')
     source = source.crop(bounds)
-    width = max(1, round(source.width * min(1, 7 / source.height)))
+    width = source.width if preserve_width else max(1, round(source.width * min(1, 7 / source.height)))
     height = min(7, source.height)
     tile = source.resize((width, height), Image.Resampling.NEAREST)
     return [[int(tile.getpixel((x, y)) != 0) for x in range(tile.width)]
             for y in range(tile.height)]
+
+def draw_dex_page_label(sheet, tag, latin, cyrillic, font):
+    # The label straddles two runs of tiles. The page number uses the
+    # following tiles and is changed independently when the page turns.
+    letters = [small_glyph(char, latin, cyrillic, font, preserve_width=True)
+               for char in ('СТР' if tag == 'ru' else 'S.')]
+    width = sum(len(letter[0]) + 1 for letter in letters) - 1
+    if width > 19:
+        raise ValueError(f'Pokédex page badge is too wide: {tag}')
+    for row in range(7):
+        y = 63 if row == 0 else 55 + row
+        x_offset = 0 if row == 0 else 128
+        sheet.paste(1, (x_offset + 4, y, x_offset + 23, y + 1))
+        cursor = x_offset + 4 + (19 - width) // 2
+        for letter in letters:
+            if row < len(letter):
+                for column, pixel in enumerate(letter[row]):
+                    if pixel:
+                        sheet.putpixel((cursor + column, y), 5)
+            cursor += len(letter[0]) + 1
 
 
 def render(kind, tag):
@@ -180,6 +200,8 @@ def render(kind, tag):
                                 raise ValueError('Glyph exceeds label height')
                             sheet.putpixel((cursor + gx, label_y + gy), color)
                 cursor += len(letter[0]) + 1
+    if kind == 'dex_main':
+        draw_dex_page_label(sheet, tag, latin, cyrillic, font)
     return sheet
 
 

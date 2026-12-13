@@ -1011,6 +1011,117 @@
   ,"AbilityShellArmor":{"ru":"БРОНЕПАНЦИРЬ","de":"PANZERHAUT"},"AbilityShellArmorDesc":{"ru":"Нет критических атак.","de":"Keine Volltreffer."}
   ,"AbilityCacophony":{"ru":"КАКОФОНИЯ","de":"KAKOPHONY"},"AbilityCacophonyDesc":{"ru":"Даёт иммунитет к звуку.","de":"Immun gegen Lärm."}
   ,"AbilityAirLock":{"ru":"ВОЗДУШНЫЙ ЗАМОК","de":"KLIMASCHUTZ"},"AbilityAirLockDesc":{"ru":"Убирает эффекты погоды.","de":"Stoppt Wetter."}
+  ,"ExeggcuteKind":{"ru":"Яйца","de":"Eier"}
+  ,"ExeggcuteDexPageOne":{"ru":"Экзегкьют держится группой из шести.","de":"Owei bleibt in einer Gruppe aus sechs Eiern."}
+  ,"ExeggcuteDexPageTwo":{"ru":"Если одно яйцо отстанет, его ждут.","de":"Die Gruppe wartet auf jedes ihrer Eier."}
+  ,"ExeggutorKind":{"ru":"Пальма","de":"Palme"}
+  ,"ExeggutorDexPageOne":{"ru":"У Экзеггьютора несколько голов.","de":"Kokowei hat mehrere Köpfe."}
+  ,"ExeggutorDexPageTwo":{"ru":"Каждая голова думает сама.","de":"Jeder Kopf hat eigene Gedanken."}
+  ,"CuboneKind":{"ru":"Одиночка","de":"Einsam"}
+  ,"CuboneDexPageOne":{"ru":"Кьюбон носит череп на голове.","de":"Tragosso trägt einen Schädel auf dem Kopf."}
+  ,"CuboneDexPageTwo":{"ru":"Ночью из-под него слышен плач.","de":"Nachts hört man darunter ein Weinen."}
+  ,"MarowakKind":{"ru":"Костяной","de":"Knochen"}
+  ,"MarowakDexPageOne":{"ru":"Маровак крепко держит кость.","de":"Knogga hält seinen Knochen fest."}
+  ,"MarowakDexPageTwo":{"ru":"Он умеет метко бросать её.","de":"Es kann ihn gezielt werfen."}
+  ,"HitmonleeKind":{"ru":"Удар ногой","de":"Kicker"}
+  ,"HitmonleeDexPageOne":{"ru":"Хитмонли бьёт вытянутой ногой.","de":"Kicklee tritt mit gestrecktem Bein zu."}
+  ,"HitmonleeDexPageTwo":{"ru":"После боя он разминает мышцы.","de":"Nach dem Kampf lockert es seine Muskeln."}
+  ,"HitmonchanKind":{"ru":"Боксёр","de":"Boxer"}
+  ,"HitmonchanDexPageOne":{"ru":"Хитмончан быстро бьёт кулаками.","de":"Nockchan schlägt blitzschnell zu."}
+  ,"HitmonchanDexPageTwo":{"ru":"Между раундами ему нужен отдых.","de":"Zwischen den Runden braucht es Ruhe."}
+  ,"LickitungKind":{"ru":"Лизун","de":"Schlecker"}
+  ,"LickitungDexPageOne":{"ru":"Ликитанг изучает вещи языком.","de":"Schlurp erkundet Dinge mit seiner Zunge."}
+  ,"LickitungDexPageTwo":{"ru":"Его длинный язык очень подвижен.","de":"Seine lange Zunge ist sehr beweglich."}
+  ,"ChanseyKind":{"ru":"Яйцо","de":"Ei"}
+  ,"ChanseyDexPageOne":{"ru":"Ченси бережно носит яйцо.","de":"Chaneira trägt sein Ei vorsichtig."}
+  ,"ChanseyDexPageTwo":{"ru":"Оно делится им с ослабевшими.","de":"Es teilt das Ei mit Geschwächten."}
+  ,"TangelaKind":{"ru":"Лиана","de":"Ranke"}
+  ,"TangelaDexPageOne":{"ru":"Тангела скрывается под лианами.","de":"Tangela verbirgt sich unter Ranken."}
+  ,"TangelaDexPageTwo":{"ru":"Взамен оборванных лиан растут новые.","de":"Abgerissene Ranken wachsen nach."}
+  ,"KangaskhanKind":{"ru":"Родитель","de":"Elterntier"}
+  ,"KangaskhanDexPageOne":{"ru":"Кангасхан носит малыша в сумке.","de":"Kangama trägt sein Junges im Beutel."}
+  ,"KangaskhanDexPageTwo":{"ru":"Малыш выходит, когда вокруг тихо.","de":"Bei Ruhe kommt das Junge heraus."}
+  ,"MrMimeKind":{"ru":"Пантомима","de":"Pantomime"}
+  ,"MrMimeDexPageOne":{"ru":"Мистер Майм изображает стену.","de":"Pantimos stellt eine Wand dar."}
+  ,"MrMimeDexPageTwo":{"ru":"Перед ним возникает преграда.","de":"Vor ihm entsteht ein Hindernis."}
+  ,"ScytherKind":{"ru":"Богомол","de":"Mantide"}
+  ,"ScytherDexPageOne":{"ru":"Сайтер быстро движется в траве.","de":"Sichlor bewegt sich rasch im Gras."}
+  ,"ScytherDexPageTwo":{"ru":"Его лезвия срезают стебли.","de":"Seine Klingen schneiden Halme ab."}
+  ,"JynxKind":{"ru":"Танец","de":"Tanz"}
+  ,"JynxDexPageOne":{"ru":"Джинкс покачивается в своём ритме.","de":"Rossana wiegt sich in seinem Rhythmus."}
+  ,"JynxDexPageTwo":{"ru":"За ним хочется повторять движения.","de":"Seine Bewegungen laden zum Mittanzen ein."}
+  ,"ElectabuzzKind":{"ru":"Ток","de":"Strom"}
+  ,"ElectabuzzDexPageOne":{"ru":"Электабазз тянется к источникам тока.","de":"Elektek sucht die Nähe von Stromquellen."}
+  ,"ElectabuzzDexPageTwo":{"ru":"В темноте вокруг него видны искры.","de":"Im Dunkeln sprühen Funken um es herum."}
+  ,"MagmarKind":{"ru":"Жар","de":"Glut"}
+  ,"MagmarDexPageOne":{"ru":"Магмар живёт близ раскалённой лавы.","de":"Magmar lebt nahe an glühender Lava."}
+  ,"MagmarDexPageTwo":{"ru":"От его тела идёт сильный жар.","de":"Sein Körper strahlt große Hitze ab."}
+  ,"TaurosKind":{"ru":"Бык","de":"Stier"}
+  ,"TaurosDexPageOne":{"ru":"Таурос разгоняется перед ударом.","de":"Tauros nimmt vor dem Angriff Anlauf."}
+  ,"TaurosDexPageTwo":{"ru":"Перед рывком он хлещет себя хвостами.","de":"Vor dem Ansturm peitscht es sich mit den Schweifen."}
+  ,"LaprasKind":{"ru":"Паром","de":"Fähre"}
+  ,"LaprasDexPageOne":{"ru":"Лапрас перевозит людей по воде.","de":"Lapras trägt Menschen übers Wasser."}
+  ,"LaprasDexPageTwo":{"ru":"В море слышна его долгая песня.","de":"Auf dem Meer hört man seinen langen Gesang."}
+  ,"DittoKind":{"ru":"Превращение","de":"Wandler"}
+  ,"DittoDexPageOne":{"ru":"Дитто подражает чужой внешности.","de":"Ditto ahmt das Aussehen anderer nach."}
+  ,"DittoDexPageTwo":{"ru":"Во сне он может принять вид камня.","de":"Im Schlaf kann es wie ein Stein aussehen."}
+  ,"EeveeKind":{"ru":"Эволюция","de":"Evolution"}
+  ,"EeveeDexPageOne":{"ru":"Иви легко приспосабливается к среде.","de":"Evoli passt sich seiner Umgebung leicht an."}
+  ,"EeveeDexPageTwo":{"ru":"Он может эволюционировать по-разному.","de":"Es kann sich auf viele Arten entwickeln."}
+  ,"VaporeonKind":{"ru":"Струя","de":"Wasserblase"}
+  ,"VaporeonDexPageOne":{"ru":"Вапореон свободно плавает в воде.","de":"Aquana gleitet mühelos durchs Wasser."}
+  ,"VaporeonDexPageTwo":{"ru":"Под водой его трудно заметить.","de":"Unter Wasser ist es schwer zu sehen."}
+  ,"JolteonKind":{"ru":"Молния","de":"Blitz"}
+  ,"JolteonDexPageOne":{"ru":"Джолтеон накапливает заряд в шерсти.","de":"Blitza lädt sein Fell elektrisch auf."}
+  ,"JolteonDexPageTwo":{"ru":"От напряжения шерсть встаёт дыбом.","de":"Bei hoher Spannung sträubt sich sein Fell."}
+  ,"FlareonKind":{"ru":"Пламя","de":"Flamme"}
+  ,"FlareonDexPageOne":{"ru":"Флареон хранит тепло внутри тела.","de":"Flamara speichert Hitze im Körper."}
+  ,"FlareonDexPageTwo":{"ru":"Пушистый воротник помогает остыть.","de":"Der flauschige Kragen hilft beim Abkühlen."}
+  ,"PorygonKind":{"ru":"Виртуальный","de":"Virtuell"}
+  ,"PorygonDexPageOne":{"ru":"Поригон возник из компьютерного кода.","de":"Porygon entstand aus Programmcode."}
+  ,"PorygonDexPageTwo":{"ru":"Он может перемещаться по сети.","de":"Es kann sich durch ein Netz bewegen."}
+  ,"OmanyteKind":{"ru":"Спираль","de":"Spirale"}
+  ,"OmanyteDexPageOne":{"ru":"Оманайт плавает с помощью щупалец.","de":"Amonitas schwimmt mit seinen Tentakeln."}
+  ,"OmanyteDexPageTwo":{"ru":"Его раковина свёрнута в спираль.","de":"Sein Gehäuse ist spiralig gewunden."}
+  ,"OmastarKind":{"ru":"Спираль","de":"Spirale"}
+  ,"OmastarDexPageOne":{"ru":"Омастар хватает добычу щупальцами.","de":"Amoroso packt Beute mit seinen Tentakeln."}
+  ,"OmastarDexPageTwo":{"ru":"Тяжёлая раковина мешает плыть быстро.","de":"Das schwere Gehäuse bremst es beim Schwimmen."}
+  ,"KabutoKind":{"ru":"Раковина","de":"Schale"}
+  ,"KabutoDexPageOne":{"ru":"Кабуто прячется под твёрдым панцирем.","de":"Kabuto verbirgt sich unter einem harten Schild."}
+  ,"KabutoDexPageTwo":{"ru":"Его находят в морских окаменелостях.","de":"Man findet es in Fossilien aus dem Meer."}
+  ,"KabutopsKind":{"ru":"Раковина","de":"Schale"}
+  ,"KabutopsDexPageOne":{"ru":"Кабутопс быстро плывёт за добычей.","de":"Kabutops schwimmt seiner Beute schnell nach."}
+  ,"KabutopsDexPageTwo":{"ru":"Его передние лапы похожи на серпы.","de":"Seine Vorderbeine gleichen Sicheln."}
+  ,"AerodactylKind":{"ru":"Ископаемое","de":"Fossil"}
+  ,"AerodactylDexPageOne":{"ru":"Аэродактиль парит над скалами.","de":"Aerodactyl gleitet über Felsen."}
+  ,"AerodactylDexPageTwo":{"ru":"Его восстановили из древнего янтаря.","de":"Es wurde aus altem Bernstein wiederbelebt."}
+  ,"SnorlaxKind":{"ru":"Соня","de":"Schläfer"}
+  ,"SnorlaxDexPageOne":{"ru":"Снорлакс засыпает после еды.","de":"Relaxo schläft nach dem Essen ein."}
+  ,"SnorlaxDexPageTwo":{"ru":"Во сне он может загородить дорогу.","de":"Im Schlaf kann es einen Weg versperren."}
+  ,"ArticunoKind":{"ru":"Стужа","de":"Frost"}
+  ,"ArticunoDexPageOne":{"ru":"Артикуно летит над снежными горами.","de":"Arktos fliegt über verschneite Berge."}
+  ,"ArticunoDexPageTwo":{"ru":"За его крыльями кружатся снежинки.","de":"Hinter seinen Flügeln wirbeln Schneeflocken."}
+  ,"ZapdosKind":{"ru":"Гроза","de":"Gewitter"}
+  ,"ZapdosDexPageOne":{"ru":"Запдос появляется среди грозовых туч.","de":"Zapdos erscheint zwischen Gewitterwolken."}
+  ,"ZapdosDexPageTwo":{"ru":"Вокруг его крыльев сверкают молнии.","de":"Um seine Flügel zucken Blitze."}
+  ,"MoltresKind":{"ru":"Огонь","de":"Feuer"}
+  ,"MoltresDexPageOne":{"ru":"Молтрес летит на огненных крыльях.","de":"Lavados fliegt auf flammenden Flügeln."}
+  ,"MoltresDexPageTwo":{"ru":"Его свет виден издалека.","de":"Sein Leuchten ist weithin zu sehen."}
+  ,"DratiniKind":{"ru":"Дракон","de":"Drache"}
+  ,"DratiniDexPageOne":{"ru":"Дратини прячется в глубокой воде.","de":"Dratini versteckt sich in tiefem Wasser."}
+  ,"DratiniDexPageTwo":{"ru":"По мере роста он сбрасывает кожу.","de":"Beim Wachsen häutet es sich."}
+  ,"DragonairKind":{"ru":"Дракон","de":"Drache"}
+  ,"DragonairDexPageOne":{"ru":"У Драгонэйра на шее блестит шар.","de":"An Dragonirs Hals glänzt eine Kugel."}
+  ,"DragonairDexPageTwo":{"ru":"Рядом с ним может меняться погода.","de":"In seiner Nähe kann das Wetter umschlagen."}
+  ,"DragoniteKind":{"ru":"Дракон","de":"Drache"}
+  ,"DragoniteDexPageOne":{"ru":"Драгонайт летает над открытым морем.","de":"Dragoran fliegt über das offene Meer."}
+  ,"DragoniteDexPageTwo":{"ru":"Он помогает тем, кто сбился с курса.","de":"Es hilft denen, die vom Kurs abgekommen sind."}
+  ,"MewtwoKind":{"ru":"Генетика","de":"Genetik"}
+  ,"MewtwoDexPageOne":{"ru":"Мьюту создали в лаборатории.","de":"Mewtu entstand in einem Labor."}
+  ,"MewtwoDexPageTwo":{"ru":"У него огромная психическая сила.","de":"Es besitzt gewaltige psychische Kräfte."}
+  ,"MewKind":{"ru":"Новый вид","de":"Neue Art"}
+  ,"MewDexPageOne":{"ru":"Мью редко показывается людям.","de":"Mew zeigt sich nur selten den Menschen."}
+  ,"MewDexPageTwo":{"ru":"Он способен освоить много приёмов.","de":"Es kann viele Attacken erlernen."}
   ,"NidoranFKind":{"ru":"Ядовитый шип","de":"Giftdorn"}
   ,"NidoranFDexPageOne":{"ru":"Нидоран прячется в высокой траве.","de":"Nidoran versteckt sich im hohen Gras."}
   ,"NidoranFDexPageTwo":{"ru":"При опасности её защищают шипы.","de":"Bei Gefahr schützen sie ihre Stacheln."}

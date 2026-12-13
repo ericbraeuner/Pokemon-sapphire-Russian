@@ -1011,6 +1011,90 @@
   ,"AbilityShellArmor":{"ru":"БРОНЕПАНЦИРЬ","de":"PANZERHAUT"},"AbilityShellArmorDesc":{"ru":"Нет критических атак.","de":"Keine Volltreffer."}
   ,"AbilityCacophony":{"ru":"КАКОФОНИЯ","de":"KAKOPHONY"},"AbilityCacophonyDesc":{"ru":"Даёт иммунитет к звуку.","de":"Immun gegen Lärm."}
   ,"AbilityAirLock":{"ru":"ВОЗДУШНЫЙ ЗАМОК","de":"KLIMASCHUTZ"},"AbilityAirLockDesc":{"ru":"Убирает эффекты погоды.","de":"Stoppt Wetter."}
+  ,"PolitoedKind":{"ru":"Лягушка","de":"Frosch"}
+  ,"PolitoedDexPageOne":{"ru":"Политоуд громко зовёт у воды.","de":"Quaxo ruft laut am Wasser."}
+  ,"PolitoedDexPageTwo":{"ru":"На его голос собираются Поливаги.","de":"Sein Ruf lockt Quapsel herbei."}
+  ,"HoppipKind":{"ru":"Хлопок","de":"Baumwolle"}
+  ,"HoppipDexPageOne":{"ru":"Хоппип легко поднимается с земли.","de":"Hoppspross hebt leicht vom Boden ab."}
+  ,"HoppipDexPageTwo":{"ru":"На ветру он держится за других.","de":"Bei Wind hält es sich an anderen fest."}
+  ,"SkiploomKind":{"ru":"Хлопок","de":"Baumwolle"}
+  ,"SkiploomDexPageOne":{"ru":"У Скиплума на голове цветок.","de":"Hubelupf trägt eine Blüte auf dem Kopf."}
+  ,"SkiploomDexPageTwo":{"ru":"В тепле цветок раскрывается.","de":"Bei Wärme öffnet sich die Blüte."}
+  ,"JumpluffKind":{"ru":"Хлопок","de":"Baumwolle"}
+  ,"JumpluffDexPageOne":{"ru":"Джамплаф летит по ветру.","de":"Papungha lässt sich vom Wind tragen."}
+  ,"JumpluffDexPageTwo":{"ru":"Во время полёта он сеет семена.","de":"Im Flug verteilt es seine Samen."}
+  ,"AipomKind":{"ru":"Длинный хвост","de":"Schweif"}
+  ,"AipomDexPageOne":{"ru":"Эйпом цепляется хвостом за ветки.","de":"Griffel greift mit dem Schweif nach Ästen."}
+  ,"AipomDexPageTwo":{"ru":"Так он легко перебирается по деревьям.","de":"So gelangt es leicht von Baum zu Baum."}
+  ,"SunkernKind":{"ru":"Семя","de":"Samen"}
+  ,"SunkernDexPageOne":{"ru":"Санкерн подолгу лежит на солнце.","de":"Sonnkern bleibt lange in der Sonne."}
+  ,"SunkernDexPageTwo":{"ru":"Он бережёт силы для роста.","de":"Es spart Kraft für sein Wachstum."}
+  ,"SunfloraKind":{"ru":"Солнце","de":"Sonne"}
+  ,"SunfloraDexPageOne":{"ru":"Санфлора идёт туда, где светлее.","de":"Sonnflora geht dorthin, wo es heller ist."}
+  ,"SunfloraDexPageTwo":{"ru":"После заката он перестаёт двигаться.","de":"Nach Sonnenuntergang bleibt es stehen."}
+  ,"YanmaKind":{"ru":"Стрекоза","de":"Libelle"}
+  ,"YanmaDexPageOne":{"ru":"Янма зависает над водой.","de":"Yanma schwebt über dem Wasser."}
+  ,"YanmaDexPageTwo":{"ru":"Она резко меняет направление полёта.","de":"Sie wechselt abrupt die Flugrichtung."}
+  ,"WooperKind":{"ru":"Водяной","de":"Wasser"}
+  ,"WooperDexPageOne":{"ru":"Вупер любит прохладную воду.","de":"Felino mag kühles Wasser."}
+  ,"WooperDexPageTwo":{"ru":"Вечером он выходит на берег.","de":"Abends kommt es ans Ufer."}
+  ,"QuagsireKind":{"ru":"Водяной","de":"Wasser"}
+  ,"QuagsireDexPageOne":{"ru":"Квагсайр тихо плывёт по течению.","de":"Morlord treibt ruhig mit der Strömung."}
+  ,"QuagsireDexPageTwo":{"ru":"Он ждёт, пока добыча подплывёт сама.","de":"Es wartet, bis Beute zu ihm schwimmt."}
+  ,"EspeonKind":{"ru":"Солнце","de":"Sonne"}
+  ,"EspeonDexPageOne":{"ru":"Эспеон чувствует движение воздуха.","de":"Psiana spürt Bewegungen in der Luft."}
+  ,"EspeonDexPageTwo":{"ru":"По ним он угадывает ближайшие перемены.","de":"So erahnt es, was gleich geschieht."}
+  ,"UmbreonKind":{"ru":"Луна","de":"Mond"}
+  ,"UmbreonDexPageOne":{"ru":"Амбреон тихо ходит ночью.","de":"Nachtara schleicht durch die Nacht."}
+  ,"UmbreonDexPageTwo":{"ru":"В темноте его кольца светятся.","de":"Im Dunkeln leuchten seine Ringe."}
+  ,"MurkrowKind":{"ru":"Тьма","de":"Finsternis"}
+  ,"MurkrowDexPageOne":{"ru":"Меркроу вылетает после заката.","de":"Kramurx fliegt nach Sonnenuntergang los."}
+  ,"MurkrowDexPageTwo":{"ru":"Его привлекают блестящие вещи.","de":"Glänzende Dinge ziehen es an."}
+  ,"SlowkingKind":{"ru":"Король","de":"König"}
+  ,"SlowkingDexPageOne":{"ru":"Слоукинг носит раковину на голове.","de":"Laschoking trägt eine Muschel auf dem Kopf."}
+  ,"SlowkingDexPageTwo":{"ru":"Он спокойно обдумывает трудные задачи.","de":"Es denkt in Ruhe über Aufgaben nach."}
+  ,"MisdreavusKind":{"ru":"Крик","de":"Schrei"}
+  ,"MisdreavusDexPageOne":{"ru":"Мисдривус пугает путников ночью.","de":"Traunfugil erschreckt nachts Wanderer."}
+  ,"MisdreavusDexPageTwo":{"ru":"В тишине слышны её резкие крики.","de":"In der Stille hört man seine schrillen Rufe."}
+  ,"UnownKind":{"ru":"Символ","de":"Zeichen"}
+  ,"UnownDexPageOne":{"ru":"Аноун похож на древний знак.","de":"Icognito sieht wie ein altes Zeichen aus."}
+  ,"UnownDexPageTwo":{"ru":"В руинах встречаются разные формы.","de":"In Ruinen findet man verschiedene Formen."}
+  ,"PinecoKind":{"ru":"Мешочница","de":"Beutel"}
+  ,"PinecoDexPageOne":{"ru":"Пайнеко висит под веткой.","de":"Tannza hängt unter einem Ast."}
+  ,"PinecoDexPageTwo":{"ru":"Кусочки коры защищают его тело.","de":"Rindenstücke schützen seinen Körper."}
+  ,"ForretressKind":{"ru":"Мешочница","de":"Beutel"}
+  ,"ForretressDexPageOne":{"ru":"Форретресс закрывается в панцире.","de":"Forstellka verschließt seinen Panzer."}
+  ,"ForretressDexPageTwo":{"ru":"Он открывает его, чтобы схватить пищу.","de":"Zum Fressen öffnet es ihn kurz."}
+  ,"DunsparceKind":{"ru":"Змея","de":"Schlange"}
+  ,"DunsparceDexPageOne":{"ru":"Данспарс копает ход хвостом.","de":"Dummisel gräbt mit dem Schwanz einen Gang."}
+  ,"DunsparceDexPageTwo":{"ru":"Там он прячется от яркого света.","de":"Dort versteckt es sich vor hellem Licht."}
+  ,"GligarKind":{"ru":"Скорпион","de":"Skorpion"}
+  ,"GligarDexPageOne":{"ru":"Глайгар планирует со скалы.","de":"Skorgla segelt von einem Felsen herab."}
+  ,"GligarDexPageTwo":{"ru":"Он цепляется клешнями за уступ.","de":"Mit den Scheren hält es sich am Vorsprung fest."}
+  ,"SteelixKind":{"ru":"Железная змея","de":"Eisen"}
+  ,"SteelixDexPageOne":{"ru":"Стиликс роет ходы глубоко в земле.","de":"Stahlos gräbt tief im Boden."}
+  ,"SteelixDexPageTwo":{"ru":"Давление сделало его тело твёрдым.","de":"Der Druck hat seinen Körper gehärtet."}
+  ,"SnubbullKind":{"ru":"Фея","de":"Fee"}
+  ,"SnubbullDexPageOne":{"ru":"Снаббулл рычит при встрече.","de":"Snubbull knurrt zur Begrüßung."}
+  ,"SnubbullDexPageTwo":{"ru":"Дома он охотно играет с друзьями.","de":"Zu Hause spielt es gern mit Freunden."}
+  ,"GranbullKind":{"ru":"Фея","de":"Fee"}
+  ,"GranbullDexPageOne":{"ru":"Гранбулл несёт тяжёлую челюсть.","de":"Granbull hat einen schweren Kiefer."}
+  ,"GranbullDexPageTwo":{"ru":"Иногда он отступает, чтобы избежать драки.","de":"Manchmal weicht es einem Kampf aus."}
+  ,"QwilfishKind":{"ru":"Шар","de":"Ballon"}
+  ,"QwilfishDexPageOne":{"ru":"Квилфиш набирает воду и раздувается.","de":"Baldorfish schluckt Wasser und bläht sich auf."}
+  ,"QwilfishDexPageTwo":{"ru":"Тогда его шипы торчат во все стороны.","de":"Dann stehen seine Stacheln in alle Richtungen ab."}
+  ,"ScizorKind":{"ru":"Клешня","de":"Schere"}
+  ,"ScizorDexPageOne":{"ru":"Сизор поднимает красные клешни.","de":"Scherox hebt seine roten Scheren."}
+  ,"ScizorDexPageTwo":{"ru":"Он машет крыльями, чтобы остыть.","de":"Es schlägt mit den Flügeln, um abzukühlen."}
+  ,"ShuckleKind":{"ru":"Брожение","de":"Gärung"}
+  ,"ShuckleDexPageOne":{"ru":"Шакл прячет ягоды в панцире.","de":"Pottrott lagert Beeren im Panzer."}
+  ,"ShuckleDexPageTwo":{"ru":"Со временем из ягод получается сок.","de":"Mit der Zeit entsteht daraus Saft."}
+  ,"SneaselKind":{"ru":"Коготь","de":"Klaue"}
+  ,"SneaselDexPageOne":{"ru":"Снизел карабкается по стволу.","de":"Sniebel klettert an einem Stamm hoch."}
+  ,"SneaselDexPageTwo":{"ru":"Ночью его острые когти помогают охотиться.","de":"Nachts helfen ihm scharfe Klauen bei der Jagd."}
+  ,"TeddiursaKind":{"ru":"Медвежонок","de":"Bärchen"}
+  ,"TeddiursaDexPageOne":{"ru":"Теддиурса ищет мёд в лесу.","de":"Teddiursa sucht im Wald nach Honig."}
+  ,"TeddiursaDexPageTwo":{"ru":"Он слизывает мёд с липких лап.","de":"Es leckt den Honig von seinen klebrigen Pfoten."}
   ,"ChikoritaKind":{"ru":"Лист","de":"Blatt"}
   ,"ChikoritaDexPageOne":{"ru":"Чикорита машет листом на голове.","de":"Endivie bewegt das Blatt auf seinem Kopf."}
   ,"ChikoritaDexPageTwo":{"ru":"По листу он чувствует тепло.","de":"Mit dem Blatt spürt es Wärme."}

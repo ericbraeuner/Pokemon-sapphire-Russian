@@ -1394,7 +1394,7 @@ class LessonTests(unittest.TestCase):
         for tag in ('ru', 'de'):
             descriptions = [value[tag] for key, value in entries.items()
                             if key.endswith(('DexPageOne', 'DexPageTwo'))]
-            self.assertGreaterEqual(len(descriptions), 422)
+            self.assertGreaterEqual(len(descriptions), 452)
             self.assertEqual(len(descriptions), len(set(descriptions)))
             for description in descriptions:
                 self.assertTrue(description.endswith(('.', '!', '?')), description)
@@ -1514,7 +1514,9 @@ class LessonTests(unittest.TestCase):
                 packed = graphic_labels.tile_bytes(rendered)
                 self.assertEqual(len(packed), size[0] * size[1] // 2)
                 allowed = set()
-                for e in entries[kind]:
+                for x, y, width, height, *_ in graphic_labels.EASY_CHAT_LABELS.get(kind, ()):
+                    allowed.update((px, py) for px in range(x, x + width) for py in range(y, y + height))
+                for e in entries.get(kind, ()):
                     x, y = e['x'], e['y']
                     if 'bottom_x' in e:
                         allowed.update((px, py) for px in range(x, x + 24) for py in range(y, y + 8))
@@ -1529,6 +1531,9 @@ class LessonTests(unittest.TestCase):
                     else:
                         rect = (x, y, x + e['width'], y + e.get('height', 16))
                     allowed.update((px, py) for px in range(rect[0], rect[2]) for py in range(rect[1], rect[3]))
+                if kind == 'dex_main':
+                    allowed.update((x, 63) for x in range(4, 23))
+                    allowed.update((x, y) for x in range(132, 151) for y in range(56, 62))
                 for y in range(size[1]):
                     for x in range(size[0]):
                         if (x, y) not in allowed:

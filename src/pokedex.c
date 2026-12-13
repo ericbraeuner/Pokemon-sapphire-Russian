@@ -4549,38 +4549,25 @@ const u8 *LearnerDexSpeciesName(u16 dexNum, const u8 *fallback)
     }
 }
 
-extern const u8 LearnerUI_ru_BulbasaurKind[], LearnerUI_de_BulbasaurKind[];
-extern const u8 LearnerUI_ru_BulbasaurDexPageOne[], LearnerUI_de_BulbasaurDexPageOne[];
-extern const u8 LearnerUI_ru_BulbasaurDexPageTwo[], LearnerUI_de_BulbasaurDexPageTwo[];
-extern const u8 LearnerUI_ru_IvysaurKind[], LearnerUI_de_IvysaurKind[];
-extern const u8 LearnerUI_ru_IvysaurDexPageOne[], LearnerUI_de_IvysaurDexPageOne[];
-extern const u8 LearnerUI_ru_IvysaurDexPageTwo[], LearnerUI_de_IvysaurDexPageTwo[];
-extern const u8 LearnerUI_ru_VenusaurKind[], LearnerUI_de_VenusaurKind[];
-extern const u8 LearnerUI_ru_VenusaurDexPageOne[], LearnerUI_de_VenusaurDexPageOne[];
-extern const u8 LearnerUI_ru_VenusaurDexPageTwo[], LearnerUI_de_VenusaurDexPageTwo[];
-extern const u8 LearnerUI_ru_CharmanderKind[], LearnerUI_de_CharmanderKind[];
-extern const u8 LearnerUI_ru_CharmanderDexPageOne[], LearnerUI_de_CharmanderDexPageOne[];
-extern const u8 LearnerUI_ru_CharmanderDexPageTwo[], LearnerUI_de_CharmanderDexPageTwo[];
-extern const u8 LearnerUI_ru_CharmeleonKind[], LearnerUI_de_CharmeleonKind[];
-extern const u8 LearnerUI_ru_CharmeleonDexPageOne[], LearnerUI_de_CharmeleonDexPageOne[];
-extern const u8 LearnerUI_ru_CharmeleonDexPageTwo[], LearnerUI_de_CharmeleonDexPageTwo[];
-extern const u8 LearnerUI_ru_CharizardKind[], LearnerUI_de_CharizardKind[];
-extern const u8 LearnerUI_ru_CharizardDexPageOne[], LearnerUI_de_CharizardDexPageOne[];
-extern const u8 LearnerUI_ru_CharizardDexPageTwo[], LearnerUI_de_CharizardDexPageTwo[];
-extern const u8 LearnerUI_ru_SquirtleKind[], LearnerUI_de_SquirtleKind[];
-extern const u8 LearnerUI_ru_SquirtleDexPageOne[], LearnerUI_de_SquirtleDexPageOne[];
-extern const u8 LearnerUI_ru_SquirtleDexPageTwo[], LearnerUI_de_SquirtleDexPageTwo[];
-extern const u8 LearnerUI_ru_WartortleKind[], LearnerUI_de_WartortleKind[];
-extern const u8 LearnerUI_ru_WartortleDexPageOne[], LearnerUI_de_WartortleDexPageOne[];
-extern const u8 LearnerUI_ru_WartortleDexPageTwo[], LearnerUI_de_WartortleDexPageTwo[];
-extern const u8 LearnerUI_ru_BlastoiseKind[], LearnerUI_de_BlastoiseKind[];
-extern const u8 LearnerUI_ru_BlastoiseDexPageOne[], LearnerUI_de_BlastoiseDexPageOne[];
-extern const u8 LearnerUI_ru_BlastoiseDexPageTwo[], LearnerUI_de_BlastoiseDexPageTwo[];
-
 static const u8 *LearnerDexCategory(u16 dexNum, const u8 *fallback)
 {
     switch (dexNum)
     {
+    case NATIONAL_DEX_CATERPIE: return LEARNER_UI(Learner_GetLanguage(), CaterpieKind);
+    case NATIONAL_DEX_METAPOD: return LEARNER_UI(Learner_GetLanguage(), MetapodKind);
+    case NATIONAL_DEX_BUTTERFREE: return LEARNER_UI(Learner_GetLanguage(), ButterfreeKind);
+    case NATIONAL_DEX_WEEDLE: return LEARNER_UI(Learner_GetLanguage(), WeedleKind);
+    case NATIONAL_DEX_KAKUNA: return LEARNER_UI(Learner_GetLanguage(), KakunaKind);
+    case NATIONAL_DEX_BEEDRILL: return LEARNER_UI(Learner_GetLanguage(), BeedrillKind);
+    case NATIONAL_DEX_PIDGEY: return LEARNER_UI(Learner_GetLanguage(), PidgeyKind);
+    case NATIONAL_DEX_PIDGEOTTO: return LEARNER_UI(Learner_GetLanguage(), PidgeottoKind);
+    case NATIONAL_DEX_PIDGEOT: return LEARNER_UI(Learner_GetLanguage(), PidgeotKind);
+    case NATIONAL_DEX_RATTATA: return LEARNER_UI(Learner_GetLanguage(), RattataKind);
+    case NATIONAL_DEX_RATICATE: return LEARNER_UI(Learner_GetLanguage(), RaticateKind);
+    case NATIONAL_DEX_SPEAROW: return LEARNER_UI(Learner_GetLanguage(), SpearowKind);
+    case NATIONAL_DEX_FEAROW: return LEARNER_UI(Learner_GetLanguage(), FearowKind);
+    case NATIONAL_DEX_EKANS: return LEARNER_UI(Learner_GetLanguage(), EkansKind);
+    case NATIONAL_DEX_ARBOK: return LEARNER_UI(Learner_GetLanguage(), ArbokKind);
     case NATIONAL_DEX_BULBASAUR: return LEARNER_UI(Learner_GetLanguage(), BulbasaurKind);
     case NATIONAL_DEX_IVYSAUR: return LEARNER_UI(Learner_GetLanguage(), IvysaurKind);
     case NATIONAL_DEX_VENUSAUR: return LEARNER_UI(Learner_GetLanguage(), VenusaurKind);
@@ -4800,6 +4787,21 @@ static const u8 *LearnerDexDescription(u16 dexNum, u8 page, const u8 *fallback)
 {
     switch (dexNum)
     {
+    case NATIONAL_DEX_CATERPIE: return page ? LEARNER_UI(Learner_GetLanguage(), CaterpieDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), CaterpieDexPageOne);
+    case NATIONAL_DEX_METAPOD: return page ? LEARNER_UI(Learner_GetLanguage(), MetapodDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), MetapodDexPageOne);
+    case NATIONAL_DEX_BUTTERFREE: return page ? LEARNER_UI(Learner_GetLanguage(), ButterfreeDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ButterfreeDexPageOne);
+    case NATIONAL_DEX_WEEDLE: return page ? LEARNER_UI(Learner_GetLanguage(), WeedleDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), WeedleDexPageOne);
+    case NATIONAL_DEX_KAKUNA: return page ? LEARNER_UI(Learner_GetLanguage(), KakunaDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), KakunaDexPageOne);
+    case NATIONAL_DEX_BEEDRILL: return page ? LEARNER_UI(Learner_GetLanguage(), BeedrillDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), BeedrillDexPageOne);
+    case NATIONAL_DEX_PIDGEY: return page ? LEARNER_UI(Learner_GetLanguage(), PidgeyDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PidgeyDexPageOne);
+    case NATIONAL_DEX_PIDGEOTTO: return page ? LEARNER_UI(Learner_GetLanguage(), PidgeottoDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PidgeottoDexPageOne);
+    case NATIONAL_DEX_PIDGEOT: return page ? LEARNER_UI(Learner_GetLanguage(), PidgeotDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PidgeotDexPageOne);
+    case NATIONAL_DEX_RATTATA: return page ? LEARNER_UI(Learner_GetLanguage(), RattataDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), RattataDexPageOne);
+    case NATIONAL_DEX_RATICATE: return page ? LEARNER_UI(Learner_GetLanguage(), RaticateDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), RaticateDexPageOne);
+    case NATIONAL_DEX_SPEAROW: return page ? LEARNER_UI(Learner_GetLanguage(), SpearowDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), SpearowDexPageOne);
+    case NATIONAL_DEX_FEAROW: return page ? LEARNER_UI(Learner_GetLanguage(), FearowDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), FearowDexPageOne);
+    case NATIONAL_DEX_EKANS: return page ? LEARNER_UI(Learner_GetLanguage(), EkansDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), EkansDexPageOne);
+    case NATIONAL_DEX_ARBOK: return page ? LEARNER_UI(Learner_GetLanguage(), ArbokDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ArbokDexPageOne);
     case NATIONAL_DEX_BULBASAUR: return page ? LEARNER_UI(Learner_GetLanguage(), BulbasaurDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), BulbasaurDexPageOne);
     case NATIONAL_DEX_IVYSAUR: return page ? LEARNER_UI(Learner_GetLanguage(), IvysaurDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), IvysaurDexPageOne);
     case NATIONAL_DEX_VENUSAUR: return page ? LEARNER_UI(Learner_GetLanguage(), VenusaurDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), VenusaurDexPageOne);
@@ -5196,11 +5198,6 @@ void UnusedPrintDecimalNum(u16 arg0, u8 left, u8 top) {
 #endif
 
 #if LEARNER_DEMO
-extern const u8 LearnerUI_ru_DexHeightShort[], LearnerUI_de_DexHeightShort[];
-extern const u8 LearnerUI_ru_DexWeightShort[], LearnerUI_de_DexWeightShort[];
-extern const u8 LearnerUI_ru_DexMetreUnit[], LearnerUI_de_DexMetreUnit[];
-extern const u8 LearnerUI_ru_DexKilogramUnit[], LearnerUI_de_DexKilogramUnit[];
-
 static void PrintLearnerDexMetric(u16 value, bool8 known, const u8 *unit, u8 row)
 {
     u8 text[24];

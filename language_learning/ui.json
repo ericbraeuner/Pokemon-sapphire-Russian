@@ -1011,6 +1011,51 @@
   ,"AbilityShellArmor":{"ru":"БРОНЕПАНЦИРЬ","de":"PANZERHAUT"},"AbilityShellArmorDesc":{"ru":"Нет критических атак.","de":"Keine Volltreffer."}
   ,"AbilityCacophony":{"ru":"КАКОФОНИЯ","de":"KAKOPHONY"},"AbilityCacophonyDesc":{"ru":"Даёт иммунитет к звуку.","de":"Immun gegen Lärm."}
   ,"AbilityAirLock":{"ru":"ВОЗДУШНЫЙ ЗАМОК","de":"KLIMASCHUTZ"},"AbilityAirLockDesc":{"ru":"Убирает эффекты погоды.","de":"Stoppt Wetter."}
+  ,"CaterpieKind":{"ru":"Гусеница","de":"Raupe"}
+  ,"CaterpieDexPageOne":{"ru":"Катерпи прячется среди листьев.","de":"Raupy versteckt sich zwischen Blättern."}
+  ,"CaterpieDexPageTwo":{"ru":"При опасности его усики пахнут.","de":"Bei Gefahr riechen seine Fühler."}
+  ,"MetapodKind":{"ru":"Кокон","de":"Kokon"}
+  ,"MetapodDexPageOne":{"ru":"Метапод ждёт под защитой кокона.","de":"Safcon wartet in seinem Kokon."}
+  ,"MetapodDexPageTwo":{"ru":"Внутри постепенно растут крылья.","de":"Im Inneren wachsen langsam Flügel."}
+  ,"ButterfreeKind":{"ru":"Бабочка","de":"Falter"}
+  ,"ButterfreeDexPageOne":{"ru":"Баттерфри ищет цветы с нектаром.","de":"Smettbo sucht Blüten mit Nektar."}
+  ,"ButterfreeDexPageTwo":{"ru":"С крыльев слетает мелкая пыльца.","de":"Von seinen Flügeln rieselt feiner Staub."}
+  ,"WeedleKind":{"ru":"Личинка","de":"Raupe"}
+  ,"WeedleDexPageOne":{"ru":"Видл ползает под листьями.","de":"Hornliu kriecht unter Blättern."}
+  ,"WeedleDexPageTwo":{"ru":"На голове у него ядовитый шип.","de":"Auf dem Kopf trägt es einen Giftstachel."}
+  ,"KakunaKind":{"ru":"Кокон","de":"Kokon"}
+  ,"KakunaDexPageOne":{"ru":"Какуна висит на ветке без движения.","de":"Kokuna hängt reglos an einem Ast."}
+  ,"KakunaDexPageTwo":{"ru":"Его оболочка защищает мягкое тело.","de":"Die Hülle schützt seinen weichen Körper."}
+  ,"BeedrillKind":{"ru":"Оса","de":"Wespe"}
+  ,"BeedrillDexPageOne":{"ru":"Бидрилл сторожит своё гнездо.","de":"Bibor bewacht sein Nest."}
+  ,"BeedrillDexPageTwo":{"ru":"На передних лапах у него жала.","de":"An den Vorderbeinen trägt es Stacheln."}
+  ,"PidgeyKind":{"ru":"Птица","de":"Vogel"}
+  ,"PidgeyDexPageOne":{"ru":"Пиджи ищет корм в низкой траве.","de":"Taubsi sucht im kurzen Gras nach Futter."}
+  ,"PidgeyDexPageTwo":{"ru":"Взмах крыльев поднимает пыль.","de":"Ein Flügelschlag wirbelt Staub auf."}
+  ,"PidgeottoKind":{"ru":"Птица","de":"Vogel"}
+  ,"PidgeottoDexPageOne":{"ru":"Пиджеотто кружит над лесом.","de":"Tauboga kreist über dem Wald."}
+  ,"PidgeottoDexPageTwo":{"ru":"Острые когти цепко держат добычу.","de":"Scharfe Krallen halten seine Beute fest."}
+  ,"PidgeotKind":{"ru":"Птица","de":"Vogel"}
+  ,"PidgeotDexPageOne":{"ru":"Пиджеот летит над водой.","de":"Tauboss fliegt über das Wasser."}
+  ,"PidgeotDexPageTwo":{"ru":"С высоты он замечает мелкую рыбу.","de":"Aus der Höhe erspäht es kleine Fische."}
+  ,"RattataKind":{"ru":"Мышь","de":"Maus"}
+  ,"RattataDexPageOne":{"ru":"Раттата ищет еду даже ночью.","de":"Rattfratz sucht selbst nachts nach Futter."}
+  ,"RattataDexPageTwo":{"ru":"Длинные усы помогают в темноте.","de":"Lange Schnurrhaare helfen im Dunkeln."}
+  ,"RaticateKind":{"ru":"Мышь","de":"Maus"}
+  ,"RaticateDexPageOne":{"ru":"Рэтикейт грызёт твёрдые предметы.","de":"Rattikarl nagt an harten Dingen."}
+  ,"RaticateDexPageTwo":{"ru":"Зубы у него растут всю жизнь.","de":"Seine Zähne wachsen ein Leben lang."}
+  ,"SpearowKind":{"ru":"Птица","de":"Vogel"}
+  ,"SpearowDexPageOne":{"ru":"Спироу кричит, если видит угрозу.","de":"Habitak ruft laut, wenn Gefahr droht."}
+  ,"SpearowDexPageTwo":{"ru":"На крик слетается вся стая.","de":"Auf seinen Ruf kommt der ganze Schwarm."}
+  ,"FearowKind":{"ru":"Птица","de":"Vogel"}
+  ,"FearowDexPageOne":{"ru":"Фироу летит на широких крыльях.","de":"Ibitak fliegt auf breiten Flügeln."}
+  ,"FearowDexPageTwo":{"ru":"Длинным клювом он ловит добычу.","de":"Mit dem langen Schnabel fängt es Beute."}
+  ,"EkansKind":{"ru":"Змея","de":"Schlange"}
+  ,"EkansDexPageOne":{"ru":"Эканс тихо скользит в траве.","de":"Rettan gleitet leise durchs Gras."}
+  ,"EkansDexPageTwo":{"ru":"Для отдыха он сворачивается кольцом.","de":"Zum Ausruhen rollt es sich zusammen."}
+  ,"ArbokKind":{"ru":"Кобра","de":"Kobra"}
+  ,"ArbokDexPageOne":{"ru":"Арбок расправляет свой капюшон.","de":"Arbok spreizt seinen Nackenschild."}
+  ,"ArbokDexPageTwo":{"ru":"Узор на нём пугает противников.","de":"Das Muster darauf schreckt Gegner ab."}
     ,"BulbasaurKind":{"ru":"Семя","de":"Samen"}
   ,"BulbasaurDexPageOne":{"ru":"Бульбазавр дремлет на солнце. На спине у него семя.","de":"Bisasam döst gern in der Sonne. Es trägt einen Samen."}
   ,"BulbasaurDexPageTwo":{"ru":"На солнце семя понемногу растёт.","de":"Im Sonnenlicht wächst der Samen."}

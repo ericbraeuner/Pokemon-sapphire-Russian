@@ -472,7 +472,10 @@ access and Bulbasaur's seen and caught flags set in RAM. Easy Chat displayed
 БУЛЬБАЗАВР and НИДОРАН♀, including the female symbol. The Pokédex list exposed
 a separate limit that counted font-control bytes as letters. The renderer
 now measures the full name in pixels and shortens names that exceed the
-list column. The updated list and cry screen need a follow-up visual check.
+list column. The follow-up mGBA run loaded a disposable National Pokédex
+save into a9db5597e. БУЛЬБАЗАВР appeared in full in the list, on the entry
+page, and on the cry screen. Bulbasaur's classification, measurements, and
+entry prose still appeared in English. The run did not modify a player save.
 
 The subsequent source update adds Russian and German for the dynamic editor
 headings, help lines, and confirmation prompts. The generated strings fit

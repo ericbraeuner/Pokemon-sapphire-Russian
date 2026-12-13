@@ -1345,7 +1345,8 @@ class LessonTests(unittest.TestCase):
     def test_early_pokedex_entries_are_bilingual_and_fit(self):
         entries = validate.load(demo.ROOT / 'language_learning/ui.json')
         national_names = validate.load(demo.ROOT / 'language_learning/species_names_ru.json')
-        dex_symbols = {'NidoranF': 'NIDORAN_F', 'NidoranM': 'NIDORAN_M', 'MrMime': 'MR_MIME'}
+        dex_symbols = {'NidoranF': 'NIDORAN_F', 'NidoranM': 'NIDORAN_M', 'MrMime': 'MR_MIME',
+                       'PorygonTwo': 'PORYGON2', 'HoOh': 'HO_OH'}
         species = tuple(sorted(name[:-10] for name in entries if name.endswith('DexPageOne')))
         self.assertGreaterEqual(len(species), 74)
         for name in species:
@@ -1367,7 +1368,8 @@ class LessonTests(unittest.TestCase):
 
     def test_pokedex_categories_fit_with_pokemon_suffix(self):
         entries = validate.load(demo.ROOT / 'language_learning/ui.json')
-        dex_symbols = {'NidoranF': 'NIDORAN_F', 'NidoranM': 'NIDORAN_M', 'MrMime': 'MR_MIME'}
+        dex_symbols = {'NidoranF': 'NIDORAN_F', 'NidoranM': 'NIDORAN_M', 'MrMime': 'MR_MIME',
+                       'PorygonTwo': 'PORYGON2', 'HoOh': 'HO_OH'}
         species = tuple(name[:-4] for name in entries if name.endswith('Kind'))
         self.assertGreaterEqual(len(species), 104)
         code = (demo.ROOT / 'src/pokedex.c').read_text()
@@ -1395,17 +1397,18 @@ class LessonTests(unittest.TestCase):
         import re
         entries = validate.load(demo.ROOT / 'language_learning/ui.json')
         constants = (demo.ROOT / 'include/constants/species.h').read_text()
-        kanto_species = [name.title().replace('_', '') for name, number in
-                         re.findall(r'^#define NATIONAL_DEX_([A-Z0-9_]+)\s+(\d+)', constants, re.M)
-                         if 1 <= int(number) <= 151]
-        self.assertEqual(151, len(kanto_species))
-        for name in kanto_species:
+        species = [name.title().replace('_', '').replace('Porygon2', 'PorygonTwo')
+                   for name, number in
+                   re.findall(r'^#define NATIONAL_DEX_([A-Z0-9_]+)\s+(\d+)', constants, re.M)
+                   if 1 <= int(number) <= 386]
+        self.assertEqual(386, len(species))
+        for name in species:
             for suffix in ('Kind', 'DexPageOne', 'DexPageTwo'):
                 self.assertIn(name + suffix, entries)
         for tag in ('ru', 'de'):
             descriptions = [value[tag] for key, value in entries.items()
                             if key.endswith(('DexPageOne', 'DexPageTwo'))]
-            self.assertGreaterEqual(len(descriptions), 716)
+            self.assertEqual(772, len(descriptions))
             self.assertEqual(len(descriptions), len(set(descriptions)))
             for description in descriptions:
                 self.assertTrue(description.endswith(('.', '!', '?')), description)

@@ -1011,6 +1011,90 @@
   ,"AbilityShellArmor":{"ru":"БРОНЕПАНЦИРЬ","de":"PANZERHAUT"},"AbilityShellArmorDesc":{"ru":"Нет критических атак.","de":"Keine Volltreffer."}
   ,"AbilityCacophony":{"ru":"КАКОФОНИЯ","de":"KAKOPHONY"},"AbilityCacophonyDesc":{"ru":"Даёт иммунитет к звуку.","de":"Immun gegen Lärm."}
   ,"AbilityAirLock":{"ru":"ВОЗДУШНЫЙ ЗАМОК","de":"KLIMASCHUTZ"},"AbilityAirLockDesc":{"ru":"Убирает эффекты погоды.","de":"Stoppt Wetter."}
+  ,"UrsaringKind":{"ru":"Медведь","de":"Bär"}
+  ,"UrsaringDexPageOne":{"ru":"Урсаринг ищет ягоды в лесу.","de":"Ursaring sucht im Wald nach Beeren."}
+  ,"UrsaringDexPageTwo":{"ru":"Он метит кору когтями.","de":"Es markiert die Rinde mit seinen Krallen."}
+  ,"SwinubKind":{"ru":"Поросёнок","de":"Ferkel"}
+  ,"SwinubDexPageOne":{"ru":"Свайнаб нюхает землю под снегом.","de":"Quiekel schnuppert am Boden unter dem Schnee."}
+  ,"SwinubDexPageTwo":{"ru":"Так он находит спрятанную еду.","de":"So findet es dort verborgenes Futter."}
+  ,"PiloswineKind":{"ru":"Кабан","de":"Eber"}
+  ,"PiloswineDexPageOne":{"ru":"Густая шерсть греет Пилосвайна.","de":"Dichtes Fell wärmt Keifel."}
+  ,"PiloswineDexPageTwo":{"ru":"Бивнями он разгребает снег.","de":"Mit seinen Hauern schiebt es Schnee beiseite."}
+  ,"RemoraidKind":{"ru":"Струя","de":"Strahl"}
+  ,"RemoraidDexPageOne":{"ru":"Реморейд целится в добычу у воды.","de":"Remoraid zielt auf Beute an der Oberfläche."}
+  ,"RemoraidDexPageTwo":{"ru":"Он выпускает точную струю воды.","de":"Es schießt einen gezielten Wasserstrahl ab."}
+  ,"OctilleryKind":{"ru":"Струя","de":"Strahl"}
+  ,"OctilleryDexPageOne":{"ru":"Октиллери держится за камни.","de":"Octillery hält sich an Steinen fest."}
+  ,"OctilleryDexPageTwo":{"ru":"При опасности он выпускает чернила.","de":"Bei Gefahr stößt es Tinte aus."}
+  ,"DelibirdKind":{"ru":"Доставка","de":"Bote"}
+  ,"DelibirdDexPageOne":{"ru":"Делибёрд носит припасы в хвосте.","de":"Botogel trägt Vorräte in seinem Schweif."}
+  ,"DelibirdDexPageTwo":{"ru":"Он делится едой с путниками.","de":"Es teilt sein Essen mit Reisenden."}
+  ,"MantineKind":{"ru":"Скат","de":"Rochen"}
+  ,"MantineDexPageOne":{"ru":"Мантайн плывёт у поверхности моря.","de":"Mantax schwimmt nahe der Oberfläche."}
+  ,"MantineDexPageTwo":{"ru":"Иногда он выпрыгивает из воды.","de":"Manchmal springt es aus dem Wasser."}
+  ,"HoundourKind":{"ru":"Пёс","de":"Hund"}
+  ,"HoundourDexPageOne":{"ru":"Хаундаур охотится вместе со стаей.","de":"Hunduster jagt mit seinem Rudel."}
+  ,"HoundourDexPageTwo":{"ru":"Стая общается коротким лаем.","de":"Kurzes Bellen hält das Rudel zusammen."}
+  ,"HoundoomKind":{"ru":"Тёмный пёс","de":"Dunkelhund"}
+  ,"HoundoomDexPageOne":{"ru":"Хаундум воет в ночной тишине.","de":"Hundemon heult in der stillen Nacht."}
+  ,"HoundoomDexPageTwo":{"ru":"По голосу его узнаёт стая.","de":"Sein Rudel erkennt es an der Stimme."}
+  ,"PorygonTwoKind":{"ru":"Виртуальный","de":"Virtuell"}
+  ,"PorygonTwoDexPageOne":{"ru":"Поригон2 получил обновление.","de":"Porygon2 erhielt ein Update."}
+  ,"PorygonTwoDexPageTwo":{"ru":"Теперь он учится на своём опыте.","de":"Nun lernt es aus eigener Erfahrung."}
+  ,"StantlerKind":{"ru":"Олень","de":"Hirsch"}
+  ,"StantlerDexPageOne":{"ru":"У Стэнтлера широкие рога.","de":"Damhirplex hat ein breites Geweih."}
+  ,"StantlerDexPageTwo":{"ru":"От их узора может закружиться голова.","de":"Ihr Muster kann Schwindel auslösen."}
+  ,"SmeargleKind":{"ru":"Художник","de":"Maler"}
+  ,"SmeargleDexPageOne":{"ru":"Смиргл рисует кончиком хвоста.","de":"Farbeagle malt mit seiner Schweifspitze."}
+  ,"SmeargleDexPageTwo":{"ru":"У каждого свой цвет краски.","de":"Jedes hat seine eigene Farbe."}
+  ,"TyrogueKind":{"ru":"Боец","de":"Kämpfer"}
+  ,"TyrogueDexPageOne":{"ru":"Тайрог упражняется каждый день.","de":"Rabauz trainiert jeden Tag."}
+  ,"TyrogueDexPageTwo":{"ru":"Он ищет соперников даже после боя.","de":"Selbst nach einem Kampf sucht es Gegner."}
+  ,"HitmontopKind":{"ru":"Волчок","de":"Kreisel"}
+  ,"HitmontopDexPageOne":{"ru":"Хитмонтоп крутится на голове.","de":"Kapoera dreht sich auf dem Kopf."}
+  ,"HitmontopDexPageTwo":{"ru":"Во время вращения он бьёт ногами.","de":"Beim Drehen tritt es mit den Füßen."}
+  ,"SmoochumKind":{"ru":"Поцелуй","de":"Kuss"}
+  ,"SmoochumDexPageOne":{"ru":"Смучум трогает новое губами.","de":"Kussilla tastet Neues mit den Lippen ab."}
+  ,"SmoochumDexPageTwo":{"ru":"Так она узнаёт, что перед ней.","de":"So erkundet es, was vor ihm liegt."}
+  ,"ElekidKind":{"ru":"Ток","de":"Strom"}
+  ,"ElekidDexPageOne":{"ru":"Элекид быстро вращает руками.","de":"Elekid kreist schnell mit den Armen."}
+  ,"ElekidDexPageTwo":{"ru":"Так он накапливает заряд.","de":"So lädt es sich elektrisch auf."}
+  ,"MagbyKind":{"ru":"Жар","de":"Glut"}
+  ,"MagbyDexPageOne":{"ru":"Магби живёт в жарких местах.","de":"Magby lebt an heißen Orten."}
+  ,"MagbyDexPageTwo":{"ru":"Из его рта вылетают искры.","de":"Aus seinem Mund fliegen Funken."}
+  ,"MiltankKind":{"ru":"Молоко","de":"Milch"}
+  ,"MiltankDexPageOne":{"ru":"Милтанк пасётся на лугу.","de":"Miltank weidet auf einer Wiese."}
+  ,"MiltankDexPageTwo":{"ru":"Её молоко даёт много сил.","de":"Ihre Milch spendet viel Kraft."}
+  ,"BlisseyKind":{"ru":"Счастье","de":"Glück"}
+  ,"BlisseyDexPageOne":{"ru":"Блисси замечает чужую печаль.","de":"Heiteira spürt, wenn jemand traurig ist."}
+  ,"BlisseyDexPageTwo":{"ru":"Она делится яйцом, чтобы утешить.","de":"Zum Trost teilt es sein Ei."}
+  ,"RaikouKind":{"ru":"Гром","de":"Donner"}
+  ,"RaikouDexPageOne":{"ru":"Райкоу мчится по равнине.","de":"Raikou jagt über die Ebene."}
+  ,"RaikouDexPageTwo":{"ru":"Его рёв похож на раскат грома.","de":"Sein Brüllen klingt wie Donner."}
+  ,"EnteiKind":{"ru":"Вулкан","de":"Vulkan"}
+  ,"EnteiDexPageOne":{"ru":"Энтей бродит у вулканов.","de":"Entei streift in der Nähe von Vulkanen umher."}
+  ,"EnteiDexPageTwo":{"ru":"Из его пасти вырывается пламя.","de":"Aus seinem Maul schießen Flammen."}
+  ,"SuicuneKind":{"ru":"Северный ветер","de":"Nordwind"}
+  ,"SuicuneDexPageOne":{"ru":"Суйкун бежит по глади воды.","de":"Suicune läuft über die Wasseroberfläche."}
+  ,"SuicuneDexPageTwo":{"ru":"Там, где он проходит, вода очищается.","de":"Wo es vorbeiläuft, wird das Wasser klar."}
+  ,"LarvitarKind":{"ru":"Скала","de":"Fels"}
+  ,"LarvitarDexPageOne":{"ru":"Ларвитар растёт глубоко под землёй.","de":"Larvitar wächst tief unter der Erde auf."}
+  ,"LarvitarDexPageTwo":{"ru":"Он прогрызает путь к поверхности.","de":"Es frisst sich bis zur Oberfläche durch."}
+  ,"PupitarKind":{"ru":"Оболочка","de":"Hülle"}
+  ,"PupitarDexPageOne":{"ru":"Пьюпитар скрыт под твёрдой оболочкой.","de":"Pupitar steckt in einer harten Hülle."}
+  ,"PupitarDexPageTwo":{"ru":"Толчок газа помогает ему двигаться.","de":"Ein Gasstoß treibt es voran."}
+  ,"TyranitarKind":{"ru":"Броня","de":"Panzer"}
+  ,"TyranitarDexPageOne":{"ru":"Тиранитар носит крепкую броню.","de":"Despotar trägt einen harten Panzer."}
+  ,"TyranitarDexPageTwo":{"ru":"Его шаги сотрясают почву.","de":"Seine Schritte lassen den Boden beben."}
+  ,"LugiaKind":{"ru":"Ныряющий","de":"Taucher"}
+  ,"LugiaDexPageOne":{"ru":"Лугия держится в глубинах моря.","de":"Lugia hält sich tief im Meer auf."}
+  ,"LugiaDexPageTwo":{"ru":"Взмах его крыльев поднимает бурю.","de":"Ein Flügelschlag kann einen Sturm auslösen."}
+  ,"HoOhKind":{"ru":"Радуга","de":"Regenbogen"}
+  ,"HoOhDexPageOne":{"ru":"Хо-Ох летит высоко над облаками.","de":"Ho-Oh fliegt hoch über den Wolken."}
+  ,"HoOhDexPageTwo":{"ru":"Его перья переливаются на солнце.","de":"Seine Federn schimmern in der Sonne."}
+  ,"CelebiKind":{"ru":"Время","de":"Zeit"}
+  ,"CelebiDexPageOne":{"ru":"Селеби появляется в тихом лесу.","de":"Celebi erscheint in einem stillen Wald."}
+  ,"CelebiDexPageTwo":{"ru":"Он может путешествовать во времени.","de":"Es kann durch die Zeit reisen."}
   ,"PolitoedKind":{"ru":"Лягушка","de":"Frosch"}
   ,"PolitoedDexPageOne":{"ru":"Политоуд громко зовёт у воды.","de":"Quaxo ruft laut am Wasser."}
   ,"PolitoedDexPageTwo":{"ru":"На его голос собираются Поливаги.","de":"Sein Ruf lockt Quapsel herbei."}

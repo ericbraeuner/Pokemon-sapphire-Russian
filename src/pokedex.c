@@ -4553,6 +4553,30 @@ static const u8 *LearnerDexCategory(u16 dexNum, const u8 *fallback)
 {
     switch (dexNum)
     {
+    case NATIONAL_DEX_CHIKORITA: return LEARNER_UI(Learner_GetLanguage(), ChikoritaKind);
+    case NATIONAL_DEX_BAYLEEF: return LEARNER_UI(Learner_GetLanguage(), BayleefKind);
+    case NATIONAL_DEX_MEGANIUM: return LEARNER_UI(Learner_GetLanguage(), MeganiumKind);
+    case NATIONAL_DEX_CYNDAQUIL: return LEARNER_UI(Learner_GetLanguage(), CyndaquilKind);
+    case NATIONAL_DEX_QUILAVA: return LEARNER_UI(Learner_GetLanguage(), QuilavaKind);
+    case NATIONAL_DEX_TYPHLOSION: return LEARNER_UI(Learner_GetLanguage(), TyphlosionKind);
+    case NATIONAL_DEX_TOTODILE: return LEARNER_UI(Learner_GetLanguage(), TotodileKind);
+    case NATIONAL_DEX_CROCONAW: return LEARNER_UI(Learner_GetLanguage(), CroconawKind);
+    case NATIONAL_DEX_FERALIGATR: return LEARNER_UI(Learner_GetLanguage(), FeraligatrKind);
+    case NATIONAL_DEX_SENTRET: return LEARNER_UI(Learner_GetLanguage(), SentretKind);
+    case NATIONAL_DEX_FURRET: return LEARNER_UI(Learner_GetLanguage(), FurretKind);
+    case NATIONAL_DEX_HOOTHOOT: return LEARNER_UI(Learner_GetLanguage(), HoothootKind);
+    case NATIONAL_DEX_NOCTOWL: return LEARNER_UI(Learner_GetLanguage(), NoctowlKind);
+    case NATIONAL_DEX_LEDYBA: return LEARNER_UI(Learner_GetLanguage(), LedybaKind);
+    case NATIONAL_DEX_LEDIAN: return LEARNER_UI(Learner_GetLanguage(), LedianKind);
+    case NATIONAL_DEX_SPINARAK: return LEARNER_UI(Learner_GetLanguage(), SpinarakKind);
+    case NATIONAL_DEX_ARIADOS: return LEARNER_UI(Learner_GetLanguage(), AriadosKind);
+    case NATIONAL_DEX_CLEFFA: return LEARNER_UI(Learner_GetLanguage(), CleffaKind);
+    case NATIONAL_DEX_TOGEPI: return LEARNER_UI(Learner_GetLanguage(), TogepiKind);
+    case NATIONAL_DEX_TOGETIC: return LEARNER_UI(Learner_GetLanguage(), TogeticKind);
+    case NATIONAL_DEX_MAREEP: return LEARNER_UI(Learner_GetLanguage(), MareepKind);
+    case NATIONAL_DEX_FLAAFFY: return LEARNER_UI(Learner_GetLanguage(), FlaaffyKind);
+    case NATIONAL_DEX_AMPHAROS: return LEARNER_UI(Learner_GetLanguage(), AmpharosKind);
+    case NATIONAL_DEX_SUDOWOODO: return LEARNER_UI(Learner_GetLanguage(), SudowoodoKind);
     case NATIONAL_DEX_EXEGGCUTE: return LEARNER_UI(Learner_GetLanguage(), ExeggcuteKind);
     case NATIONAL_DEX_EXEGGUTOR: return LEARNER_UI(Learner_GetLanguage(), ExeggutorKind);
     case NATIONAL_DEX_CUBONE: return LEARNER_UI(Learner_GetLanguage(), CuboneKind);
@@ -4867,6 +4891,30 @@ static const u8 *LearnerDexDescription(u16 dexNum, u8 page, const u8 *fallback)
 {
     switch (dexNum)
     {
+    case NATIONAL_DEX_CHIKORITA: return page ? LEARNER_UI(Learner_GetLanguage(), ChikoritaDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ChikoritaDexPageOne);
+    case NATIONAL_DEX_BAYLEEF: return page ? LEARNER_UI(Learner_GetLanguage(), BayleefDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), BayleefDexPageOne);
+    case NATIONAL_DEX_MEGANIUM: return page ? LEARNER_UI(Learner_GetLanguage(), MeganiumDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), MeganiumDexPageOne);
+    case NATIONAL_DEX_CYNDAQUIL: return page ? LEARNER_UI(Learner_GetLanguage(), CyndaquilDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), CyndaquilDexPageOne);
+    case NATIONAL_DEX_QUILAVA: return page ? LEARNER_UI(Learner_GetLanguage(), QuilavaDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), QuilavaDexPageOne);
+    case NATIONAL_DEX_TYPHLOSION: return page ? LEARNER_UI(Learner_GetLanguage(), TyphlosionDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), TyphlosionDexPageOne);
+    case NATIONAL_DEX_TOTODILE: return page ? LEARNER_UI(Learner_GetLanguage(), TotodileDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), TotodileDexPageOne);
+    case NATIONAL_DEX_CROCONAW: return page ? LEARNER_UI(Learner_GetLanguage(), CroconawDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), CroconawDexPageOne);
+    case NATIONAL_DEX_FERALIGATR: return page ? LEARNER_UI(Learner_GetLanguage(), FeraligatrDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), FeraligatrDexPageOne);
+    case NATIONAL_DEX_SENTRET: return page ? LEARNER_UI(Learner_GetLanguage(), SentretDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), SentretDexPageOne);
+    case NATIONAL_DEX_FURRET: return page ? LEARNER_UI(Learner_GetLanguage(), FurretDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), FurretDexPageOne);
+    case NATIONAL_DEX_HOOTHOOT: return page ? LEARNER_UI(Learner_GetLanguage(), HoothootDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), HoothootDexPageOne);
+    case NATIONAL_DEX_NOCTOWL: return page ? LEARNER_UI(Learner_GetLanguage(), NoctowlDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), NoctowlDexPageOne);
+    case NATIONAL_DEX_LEDYBA: return page ? LEARNER_UI(Learner_GetLanguage(), LedybaDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), LedybaDexPageOne);
+    case NATIONAL_DEX_LEDIAN: return page ? LEARNER_UI(Learner_GetLanguage(), LedianDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), LedianDexPageOne);
+    case NATIONAL_DEX_SPINARAK: return page ? LEARNER_UI(Learner_GetLanguage(), SpinarakDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), SpinarakDexPageOne);
+    case NATIONAL_DEX_ARIADOS: return page ? LEARNER_UI(Learner_GetLanguage(), AriadosDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), AriadosDexPageOne);
+    case NATIONAL_DEX_CLEFFA: return page ? LEARNER_UI(Learner_GetLanguage(), CleffaDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), CleffaDexPageOne);
+    case NATIONAL_DEX_TOGEPI: return page ? LEARNER_UI(Learner_GetLanguage(), TogepiDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), TogepiDexPageOne);
+    case NATIONAL_DEX_TOGETIC: return page ? LEARNER_UI(Learner_GetLanguage(), TogeticDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), TogeticDexPageOne);
+    case NATIONAL_DEX_MAREEP: return page ? LEARNER_UI(Learner_GetLanguage(), MareepDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), MareepDexPageOne);
+    case NATIONAL_DEX_FLAAFFY: return page ? LEARNER_UI(Learner_GetLanguage(), FlaaffyDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), FlaaffyDexPageOne);
+    case NATIONAL_DEX_AMPHAROS: return page ? LEARNER_UI(Learner_GetLanguage(), AmpharosDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), AmpharosDexPageOne);
+    case NATIONAL_DEX_SUDOWOODO: return page ? LEARNER_UI(Learner_GetLanguage(), SudowoodoDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), SudowoodoDexPageOne);
     case NATIONAL_DEX_EXEGGCUTE: return page ? LEARNER_UI(Learner_GetLanguage(), ExeggcuteDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ExeggcuteDexPageOne);
     case NATIONAL_DEX_EXEGGUTOR: return page ? LEARNER_UI(Learner_GetLanguage(), ExeggutorDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ExeggutorDexPageOne);
     case NATIONAL_DEX_CUBONE: return page ? LEARNER_UI(Learner_GetLanguage(), CuboneDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), CuboneDexPageOne);

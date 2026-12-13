@@ -1011,6 +1011,78 @@
   ,"AbilityShellArmor":{"ru":"БРОНЕПАНЦИРЬ","de":"PANZERHAUT"},"AbilityShellArmorDesc":{"ru":"Нет критических атак.","de":"Keine Volltreffer."}
   ,"AbilityCacophony":{"ru":"КАКОФОНИЯ","de":"KAKOPHONY"},"AbilityCacophonyDesc":{"ru":"Даёт иммунитет к звуку.","de":"Immun gegen Lärm."}
   ,"AbilityAirLock":{"ru":"ВОЗДУШНЫЙ ЗАМОК","de":"KLIMASCHUTZ"},"AbilityAirLockDesc":{"ru":"Убирает эффекты погоды.","de":"Stoppt Wetter."}
+  ,"ChikoritaKind":{"ru":"Лист","de":"Blatt"}
+  ,"ChikoritaDexPageOne":{"ru":"Чикорита машет листом на голове.","de":"Endivie bewegt das Blatt auf seinem Kopf."}
+  ,"ChikoritaDexPageTwo":{"ru":"По листу он чувствует тепло.","de":"Mit dem Blatt spürt es Wärme."}
+  ,"BayleefKind":{"ru":"Лист","de":"Blatt"}
+  ,"BayleefDexPageOne":{"ru":"У Бэйлифа листья растут вокруг шеи.","de":"Lorblatt trägt Blätter um den Hals."}
+  ,"BayleefDexPageTwo":{"ru":"От них идёт пряный запах.","de":"Sie verströmen einen würzigen Duft."}
+  ,"MeganiumKind":{"ru":"Цветок","de":"Blüte"}
+  ,"MeganiumDexPageOne":{"ru":"У Меганиума на шее большой цветок.","de":"Meganie trägt eine große Blüte am Hals."}
+  ,"MeganiumDexPageTwo":{"ru":"Её аромат успокаивает.","de":"Ihr Duft wirkt beruhigend."}
+  ,"CyndaquilKind":{"ru":"Огненная мышь","de":"Feuermaus"}
+  ,"CyndaquilDexPageOne":{"ru":"Синдаквил сворачивается при испуге.","de":"Feurigel rollt sich bei Gefahr zusammen."}
+  ,"CyndaquilDexPageTwo":{"ru":"На его спине вспыхивает огонь.","de":"Auf seinem Rücken lodern Flammen auf."}
+  ,"QuilavaKind":{"ru":"Вулкан","de":"Vulkan"}
+  ,"QuilavaDexPageOne":{"ru":"Квилава пригибается перед рывком.","de":"Igelavar duckt sich vor dem Angriff."}
+  ,"QuilavaDexPageTwo":{"ru":"Он пугает врагов вспышками огня.","de":"Mit Feuerstößen schreckt es Feinde ab."}
+  ,"TyphlosionKind":{"ru":"Вулкан","de":"Vulkan"}
+  ,"TyphlosionDexPageOne":{"ru":"Тайфложн нагревает воздух вокруг себя.","de":"Tornupto erhitzt die Luft um sich herum."}
+  ,"TyphlosionDexPageTwo":{"ru":"От жара его силуэт дрожит.","de":"In der Hitze flimmert sein Umriss."}
+  ,"TotodileKind":{"ru":"Крокодил","de":"Krokodil"}
+  ,"TotodileDexPageOne":{"ru":"Тотодайл пробует всё на зуб.","de":"Karnimani beißt in alles Mögliche."}
+  ,"TotodileDexPageTwo":{"ru":"Даже у малыша крепкие челюсти.","de":"Schon als Junges hat es kräftige Kiefer."}
+  ,"CroconawKind":{"ru":"Крокодил","de":"Krokodil"}
+  ,"CroconawDexPageOne":{"ru":"Кроконав крепко держит добычу.","de":"Tyracroc hält seine Beute gut fest."}
+  ,"CroconawDexPageTwo":{"ru":"У него быстро вырастают новые зубы.","de":"Neue Zähne wachsen schnell nach."}
+  ,"FeraligatrKind":{"ru":"Крокодил","de":"Krokodil"}
+  ,"FeraligatrDexPageOne":{"ru":"Фералигатр медленно ходит по суше.","de":"Impergator geht an Land langsam."}
+  ,"FeraligatrDexPageTwo":{"ru":"При охоте он внезапно бросается вперёд.","de":"Bei der Jagd stürmt es plötzlich los."}
+  ,"SentretKind":{"ru":"Дозорный","de":"Wache"}
+  ,"SentretDexPageOne":{"ru":"Сентрет поднимается на хвосте.","de":"Wiesor stützt sich auf seinen Schwanz."}
+  ,"SentretDexPageTwo":{"ru":"Сверху он раньше замечает опасность.","de":"Von oben bemerkt es Gefahren früher."}
+  ,"FurretKind":{"ru":"Длинное тело","de":"Langkörper"}
+  ,"FurretDexPageOne":{"ru":"Фуррет быстро юркает в нору.","de":"Wiesenior huscht schnell in seinen Bau."}
+  ,"FurretDexPageTwo":{"ru":"Гибкое тело проходит в узкий ход.","de":"Sein Körper passt durch enge Gänge."}
+  ,"HoothootKind":{"ru":"Сова","de":"Eule"}
+  ,"HoothootDexPageOne":{"ru":"Хутхут стоит на одной лапе.","de":"Hoothoot steht auf einem Bein."}
+  ,"HoothootDexPageTwo":{"ru":"Он ухает в одно и то же время.","de":"Es ruft jeden Tag zur gleichen Zeit."}
+  ,"NoctowlKind":{"ru":"Сова","de":"Eule"}
+  ,"NoctowlDexPageOne":{"ru":"Ноктаул хорошо видит ночью.","de":"Noctuh sieht nachts sehr gut."}
+  ,"NoctowlDexPageTwo":{"ru":"Мягкие перья заглушают взмахи крыльев.","de":"Weiche Federn dämpfen seine Flügelschläge."}
+  ,"LedybaKind":{"ru":"Божья коровка","de":"Marienkäfer"}
+  ,"LedybaDexPageOne":{"ru":"Ледиба держится рядом с другими.","de":"Ledyba bleibt in der Nähe seiner Gruppe."}
+  ,"LedybaDexPageTwo":{"ru":"В холод они греются вместе.","de":"Bei Kälte wärmen sie sich gegenseitig."}
+  ,"LedianKind":{"ru":"Пять звёзд","de":"Fünf Sterne"}
+  ,"LedianDexPageOne":{"ru":"Ледиан вылетает после заката.","de":"Ledian fliegt nach Sonnenuntergang aus."}
+  ,"LedianDexPageTwo":{"ru":"На его спине видны пятна.","de":"Auf seinem Rücken sind Flecken zu sehen."}
+  ,"SpinarakKind":{"ru":"Паук","de":"Spinne"}
+  ,"SpinarakDexPageOne":{"ru":"Спинарак плетёт сеть между ветками.","de":"Webarak spannt ein Netz zwischen Ästen."}
+  ,"SpinarakDexPageTwo":{"ru":"Он чувствует, как дрожат нити.","de":"Es spürt das Zittern der Fäden."}
+  ,"AriadosKind":{"ru":"Паук","de":"Spinne"}
+  ,"AriadosDexPageOne":{"ru":"Ариадос оставляет нить на пути.","de":"Ariados zieht einen Faden hinter sich her."}
+  ,"AriadosDexPageTwo":{"ru":"По ней он находит дорогу обратно.","de":"Am Faden findet es den Rückweg."}
+  ,"CleffaKind":{"ru":"Звезда","de":"Stern"}
+  ,"CleffaDexPageOne":{"ru":"Клеффа появляется под звёздным небом.","de":"Pii erscheint unter dem Sternenhimmel."}
+  ,"CleffaDexPageTwo":{"ru":"На рассвете она уходит в укрытие.","de":"Im Morgengrauen sucht es Schutz."}
+  ,"TogepiKind":{"ru":"Шипастый шар","de":"Zackenball"}
+  ,"TogepiDexPageOne":{"ru":"Тогепи носит скорлупу с узором.","de":"Togepi trägt eine gemusterte Schale."}
+  ,"TogepiDexPageTwo":{"ru":"Рядом с ним людям часто радостно.","de":"In seiner Nähe fühlen sich viele froh."}
+  ,"TogeticKind":{"ru":"Счастье","de":"Glück"}
+  ,"TogeticDexPageOne":{"ru":"Тогетик летает рядом с добрыми людьми.","de":"Togetic fliegt zu freundlichen Menschen."}
+  ,"TogeticDexPageTwo":{"ru":"Иногда с его крыльев сыплется пыль.","de":"Manchmal rieselt Staub von seinen Flügeln."}
+  ,"MareepKind":{"ru":"Шерсть","de":"Wolle"}
+  ,"MareepDexPageOne":{"ru":"В шерсти Марипа копится заряд.","de":"Mareeps Wolle lädt sich elektrisch auf."}
+  ,"MareepDexPageTwo":{"ru":"От заряда шерсть становится пышнее.","de":"Dabei plustert sich seine Wolle auf."}
+  ,"FlaaffyKind":{"ru":"Шерсть","de":"Wolle"}
+  ,"FlaaffyDexPageOne":{"ru":"Кожа Флаффи защищает его от тока.","de":"Waatys Haut schützt es vor Strom."}
+  ,"FlaaffyDexPageTwo":{"ru":"На хвосте при разряде светится шар.","de":"Bei einer Entladung leuchtet sein Schweif."}
+  ,"AmpharosKind":{"ru":"Свет","de":"Licht"}
+  ,"AmpharosDexPageOne":{"ru":"Хвост Амфароса ярко светится.","de":"Ampharos' Schweif leuchtet hell."}
+  ,"AmpharosDexPageTwo":{"ru":"Его свет помогает найти путь ночью.","de":"Sein Licht weist nachts den Weg."}
+  ,"SudowoodoKind":{"ru":"Подражатель","de":"Imitation"}
+  ,"SudowoodoDexPageOne":{"ru":"Судовудо замирает, как дерево.","de":"Mogelbaum steht still wie ein Baum."}
+  ,"SudowoodoDexPageTwo":{"ru":"При первых каплях дождя он убегает.","de":"Bei den ersten Regentropfen läuft es fort."}
   ,"ExeggcuteKind":{"ru":"Яйца","de":"Eier"}
   ,"ExeggcuteDexPageOne":{"ru":"Экзегкьют держится группой из шести.","de":"Owei bleibt in einer Gruppe aus sechs Eiern."}
   ,"ExeggcuteDexPageTwo":{"ru":"Если одно яйцо отстанет, его ждут.","de":"Die Gruppe wartet auf jedes ihrer Eier."}

@@ -517,8 +517,9 @@ disposable ROM. They exclude the preceding field fade and do not measure a
 before-and-after speedup.
 ## Kanto starter descriptions and metric measurements
 
-In mGBA, both Russian Bulbasaur description pages displayed in the entry
-panel. The live measurements were 0,7 м and 6,9 кг. The original tilemap
-showed HT and WT behind the translated labels, so the measurement renderer
-now clears those tiles from the detail background before drawing its text.
-The revised tilemap and German display still need an emulator check.
+In mGBA, both Russian Bulbasaur description pages displayed with СТР 1
+and СТР 2 and measurements of 0,7 м and 6,9 кг. German page 1 showed
+Bisasam and measurements of 0,7 m and 6,9 kg. The revised tilemap cleared
+the original HT and WT labels in both languages. Recheck the German badge
+period and the spacing between Russian labels and values after the layout
+adjustment.

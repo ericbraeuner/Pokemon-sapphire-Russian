@@ -106,8 +106,9 @@ def draw_dex_page_label(sheet, tag, latin, cyrillic, font):
         sheet.paste(1, (x_offset + 4, y, x_offset + 23, y + 1))
         cursor = x_offset + 4 + (19 - width) // 2
         for letter in letters:
-            if row < len(letter):
-                for column, pixel in enumerate(letter[row]):
+            glyph_row = row - (7 - len(letter))
+            if glyph_row >= 0:
+                for column, pixel in enumerate(letter[glyph_row]):
                     if pixel:
                         sheet.putpixel((cursor + column, y), 5)
             cursor += len(letter[0]) + 1

@@ -5221,7 +5221,7 @@ static void PrintLearnerDexMetric(u16 value, bool8 known, const u8 *unit, u8 row
     }
     *end++ = CHAR_SPACE;
     StringCopy(end, unit);
-    Menu_PrintText(text, 16, row);
+    Menu_PrintText(text, 17, row);
 }
 
 static void PrintLearnerDexMeasurements(u16 dexNum, bool8 owned)

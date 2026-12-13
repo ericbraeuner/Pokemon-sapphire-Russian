@@ -5227,6 +5227,8 @@ static void PrintLearnerDexMetric(u16 value, bool8 known, const u8 *unit, u8 row
 static void PrintLearnerDexMeasurements(u16 dexNum, bool8 owned)
 {
     u8 language = Learner_GetLanguage();
+    volatile u16 *detail = (volatile u16 *)(BG_VRAM + 0x7800);
+    u8 row;
 
     if (language < 1 || language > 2)
     {
@@ -5240,6 +5242,14 @@ static void PrintLearnerDexMeasurements(u16 dexNum, bool8 owned)
         return;
     }
 
+    // The detail tilemap has English labels baked into columns 13 and 14.
+    // The next column has the matching white fill and border for each row.
+    for (row = 7; row <= 10; row++)
+    {
+        u16 offset = row * 32;
+        detail[offset + 13] = detail[offset + 15];
+        detail[offset + 14] = detail[offset + 15];
+    }
     Menu_PrintText(LEARNER_UI(language, DexHeightShort), 13, 7);
     Menu_PrintText(LEARNER_UI(language, DexWeightShort), 13, 9);
     PrintLearnerDexMetric(gPokedexEntries[dexNum].height, owned, LEARNER_UI(language, DexMetreUnit), 7);

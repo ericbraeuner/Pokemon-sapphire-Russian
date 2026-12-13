@@ -515,3 +515,10 @@ and 46 for German from entering the editor callback to enabling the editor's
 display. These timings use an Oldale clerk routed to the profile editor in a
 disposable ROM. They exclude the preceding field fade and do not measure a
 before-and-after speedup.
+## Kanto starter descriptions and metric measurements
+
+In mGBA, both Russian Bulbasaur description pages displayed in the entry
+panel. The live measurements were 0,7 м and 6,9 кг. The original tilemap
+showed HT and WT behind the translated labels, so the measurement renderer
+now clears those tiles from the detail background before drawing its text.
+The revised tilemap and German display still need an emulator check.

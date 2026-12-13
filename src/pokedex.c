@@ -4553,6 +4553,26 @@ static const u8 *LearnerDexCategory(u16 dexNum, const u8 *fallback)
 {
     switch (dexNum)
     {
+    case NATIONAL_DEX_CLEFAIRY: return LEARNER_UI(Learner_GetLanguage(), ClefairyKind);
+    case NATIONAL_DEX_CLEFABLE: return LEARNER_UI(Learner_GetLanguage(), ClefableKind);
+    case NATIONAL_DEX_PARAS: return LEARNER_UI(Learner_GetLanguage(), ParasKind);
+    case NATIONAL_DEX_PARASECT: return LEARNER_UI(Learner_GetLanguage(), ParasectKind);
+    case NATIONAL_DEX_VENONAT: return LEARNER_UI(Learner_GetLanguage(), VenonatKind);
+    case NATIONAL_DEX_VENOMOTH: return LEARNER_UI(Learner_GetLanguage(), VenomothKind);
+    case NATIONAL_DEX_DIGLETT: return LEARNER_UI(Learner_GetLanguage(), DiglettKind);
+    case NATIONAL_DEX_DUGTRIO: return LEARNER_UI(Learner_GetLanguage(), DugtrioKind);
+    case NATIONAL_DEX_MEOWTH: return LEARNER_UI(Learner_GetLanguage(), MeowthKind);
+    case NATIONAL_DEX_PERSIAN: return LEARNER_UI(Learner_GetLanguage(), PersianKind);
+    case NATIONAL_DEX_MANKEY: return LEARNER_UI(Learner_GetLanguage(), MankeyKind);
+    case NATIONAL_DEX_PRIMEAPE: return LEARNER_UI(Learner_GetLanguage(), PrimeapeKind);
+    case NATIONAL_DEX_GROWLITHE: return LEARNER_UI(Learner_GetLanguage(), GrowlitheKind);
+    case NATIONAL_DEX_ARCANINE: return LEARNER_UI(Learner_GetLanguage(), ArcanineKind);
+    case NATIONAL_DEX_POLIWAG: return LEARNER_UI(Learner_GetLanguage(), PoliwagKind);
+    case NATIONAL_DEX_POLIWHIRL: return LEARNER_UI(Learner_GetLanguage(), PoliwhirlKind);
+    case NATIONAL_DEX_POLIWRATH: return LEARNER_UI(Learner_GetLanguage(), PoliwrathKind);
+    case NATIONAL_DEX_BELLSPROUT: return LEARNER_UI(Learner_GetLanguage(), BellsproutKind);
+    case NATIONAL_DEX_WEEPINBELL: return LEARNER_UI(Learner_GetLanguage(), WeepinbellKind);
+    case NATIONAL_DEX_VICTREEBEL: return LEARNER_UI(Learner_GetLanguage(), VictreebelKind);
     case NATIONAL_DEX_CATERPIE: return LEARNER_UI(Learner_GetLanguage(), CaterpieKind);
     case NATIONAL_DEX_METAPOD: return LEARNER_UI(Learner_GetLanguage(), MetapodKind);
     case NATIONAL_DEX_BUTTERFREE: return LEARNER_UI(Learner_GetLanguage(), ButterfreeKind);
@@ -4787,6 +4807,26 @@ static const u8 *LearnerDexDescription(u16 dexNum, u8 page, const u8 *fallback)
 {
     switch (dexNum)
     {
+    case NATIONAL_DEX_CLEFAIRY: return page ? LEARNER_UI(Learner_GetLanguage(), ClefairyDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ClefairyDexPageOne);
+    case NATIONAL_DEX_CLEFABLE: return page ? LEARNER_UI(Learner_GetLanguage(), ClefableDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ClefableDexPageOne);
+    case NATIONAL_DEX_PARAS: return page ? LEARNER_UI(Learner_GetLanguage(), ParasDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ParasDexPageOne);
+    case NATIONAL_DEX_PARASECT: return page ? LEARNER_UI(Learner_GetLanguage(), ParasectDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ParasectDexPageOne);
+    case NATIONAL_DEX_VENONAT: return page ? LEARNER_UI(Learner_GetLanguage(), VenonatDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), VenonatDexPageOne);
+    case NATIONAL_DEX_VENOMOTH: return page ? LEARNER_UI(Learner_GetLanguage(), VenomothDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), VenomothDexPageOne);
+    case NATIONAL_DEX_DIGLETT: return page ? LEARNER_UI(Learner_GetLanguage(), DiglettDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), DiglettDexPageOne);
+    case NATIONAL_DEX_DUGTRIO: return page ? LEARNER_UI(Learner_GetLanguage(), DugtrioDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), DugtrioDexPageOne);
+    case NATIONAL_DEX_MEOWTH: return page ? LEARNER_UI(Learner_GetLanguage(), MeowthDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), MeowthDexPageOne);
+    case NATIONAL_DEX_PERSIAN: return page ? LEARNER_UI(Learner_GetLanguage(), PersianDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PersianDexPageOne);
+    case NATIONAL_DEX_MANKEY: return page ? LEARNER_UI(Learner_GetLanguage(), MankeyDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), MankeyDexPageOne);
+    case NATIONAL_DEX_PRIMEAPE: return page ? LEARNER_UI(Learner_GetLanguage(), PrimeapeDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PrimeapeDexPageOne);
+    case NATIONAL_DEX_GROWLITHE: return page ? LEARNER_UI(Learner_GetLanguage(), GrowlitheDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), GrowlitheDexPageOne);
+    case NATIONAL_DEX_ARCANINE: return page ? LEARNER_UI(Learner_GetLanguage(), ArcanineDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ArcanineDexPageOne);
+    case NATIONAL_DEX_POLIWAG: return page ? LEARNER_UI(Learner_GetLanguage(), PoliwagDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PoliwagDexPageOne);
+    case NATIONAL_DEX_POLIWHIRL: return page ? LEARNER_UI(Learner_GetLanguage(), PoliwhirlDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PoliwhirlDexPageOne);
+    case NATIONAL_DEX_POLIWRATH: return page ? LEARNER_UI(Learner_GetLanguage(), PoliwrathDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), PoliwrathDexPageOne);
+    case NATIONAL_DEX_BELLSPROUT: return page ? LEARNER_UI(Learner_GetLanguage(), BellsproutDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), BellsproutDexPageOne);
+    case NATIONAL_DEX_WEEPINBELL: return page ? LEARNER_UI(Learner_GetLanguage(), WeepinbellDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), WeepinbellDexPageOne);
+    case NATIONAL_DEX_VICTREEBEL: return page ? LEARNER_UI(Learner_GetLanguage(), VictreebelDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), VictreebelDexPageOne);
     case NATIONAL_DEX_CATERPIE: return page ? LEARNER_UI(Learner_GetLanguage(), CaterpieDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), CaterpieDexPageOne);
     case NATIONAL_DEX_METAPOD: return page ? LEARNER_UI(Learner_GetLanguage(), MetapodDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), MetapodDexPageOne);
     case NATIONAL_DEX_BUTTERFREE: return page ? LEARNER_UI(Learner_GetLanguage(), ButterfreeDexPageTwo) : LEARNER_UI(Learner_GetLanguage(), ButterfreeDexPageOne);

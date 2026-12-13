@@ -1394,7 +1394,7 @@ class LessonTests(unittest.TestCase):
         for tag in ('ru', 'de'):
             descriptions = [value[tag] for key, value in entries.items()
                             if key.endswith(('DexPageOne', 'DexPageTwo'))]
-            self.assertGreaterEqual(len(descriptions), 452)
+            self.assertGreaterEqual(len(descriptions), 492)
             self.assertEqual(len(descriptions), len(set(descriptions)))
             for description in descriptions:
                 self.assertTrue(description.endswith(('.', '!', '?')), description)

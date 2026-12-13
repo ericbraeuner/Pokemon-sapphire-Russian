@@ -3550,6 +3550,10 @@ class LessonTests(unittest.TestCase):
         self.assertEqual('\t.4byte LearnerNationalName_ru_1, LearnerNationalName_de_1', table[1])
         self.assertEqual('\t.4byte 0, LearnerNationalName_de_25', table[25])
         self.assertTrue(all('LearnerNationalName_de_' in row for row in table[1:]))
+        for dex_number, name in ((29, 'НИДОРАН♀'), (32, 'НИДОРАН♂')):
+            label = f'LearnerNationalName_ru_{dex_number}'
+            encoded = demo.message([name], self.russian, self.glyphs, 0, 88)
+            self.assertIn(demo.assembly_bytes(label, encoded), parts)
         move_source = (demo.ROOT / 'src/data/text/move_names_en.h').read_text()
         moves = set(re.findall(r'\[(MOVE_\w+)\]', move_source)) - {'MOVE_NONE'}
         battle_names = validate.load(demo.ROOT / 'language_learning/battle_names.json')

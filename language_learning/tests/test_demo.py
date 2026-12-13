@@ -3536,6 +3536,13 @@ class LessonTests(unittest.TestCase):
         editor = (demo.ROOT / 'src/easy_chat_2.c').read_text(errors='replace')
         self.assertIn('Learner_Translate(gEasyChatGroupNames[group])', editor)
 
+    def test_easy_chat_has_russian_words_for_every_general_group(self):
+        words = validate.load(demo.ROOT / 'language_learning/easy_chat_ru.json')
+        name_groups = {'pokemon', 'pokemon_2', 'move_1', 'move_2'}
+        self.assertEqual(set(easy_chat.GROUPS) - name_groups, set(words))
+        self.assertEqual(993, sum(len(group) for group in words.values()))
+        self.assertTrue(all(word.strip() for group in words.values() for word in group))
+
     def test_easy_chat_alphabet_uses_the_localized_letter_keys(self):
         output = easy_chat.alphabet_data(self.russian, self.latin, self.glyphs)
         for tag, mapping, groups in (

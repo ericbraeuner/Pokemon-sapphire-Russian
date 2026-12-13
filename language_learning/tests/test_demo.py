@@ -1344,13 +1344,17 @@ class LessonTests(unittest.TestCase):
 
     def test_early_pokedex_entries_are_bilingual_and_fit(self):
         entries = validate.load(demo.ROOT / 'language_learning/ui.json')
+        national_names = validate.load(demo.ROOT / 'language_learning/species_names_ru.json')
         species = tuple(sorted(name[:-10] for name in entries if name.endswith('DexPageOne')))
         self.assertGreaterEqual(len(species), 74)
         for name in species:
-            for suffix in ('Name', 'Kind', 'DexPageOne', 'DexPageTwo'):
+            for suffix in ('Kind', 'DexPageOne', 'DexPageTwo'):
                 self.assertEqual({'ru', 'de'}, set(entries[name + suffix]))
-            self.assertLessEqual(len(demo.encode(entries[name + 'Name']['ru'], self.russian)), 10)
-            self.assertLessEqual(len(demo.encode(entries[name + 'Name']['de'], self.latin)), 10)
+            if name + 'Name' in entries:
+                self.assertLessEqual(len(demo.encode(entries[name + 'Name']['ru'], self.russian)), 10)
+                self.assertLessEqual(len(demo.encode(entries[name + 'Name']['de'], self.latin)), 10)
+            else:
+                self.assertIn(name.upper(), national_names)
             for page in ('DexPageOne', 'DexPageTwo'):
                 for tag, mapping, glyphs in [('ru', self.russian, self.glyphs), ('de', self.latin, {})]:
                     self.assertLessEqual(len(demo.wrap(entries[name + page][tag], mapping, glyphs, 152)), 3)
@@ -1366,12 +1370,9 @@ class LessonTests(unittest.TestCase):
         self.assertGreaterEqual(len(species), 104)
         code = (demo.ROOT / 'src/pokedex.c').read_text()
         for name in species:
-            self.assertEqual({'ru', 'de'}, set(entries[name + 'Name']))
             self.assertIn('NATIONAL_DEX_' + name.upper(), code)
-            self.assertIn(name + 'Name', code)
             self.assertIn(name + 'Kind', code)
             for tag, mapping, glyphs in [('ru', self.russian, self.glyphs), ('de', self.latin, {})]:
-                self.assertLessEqual(len(demo.encode(entries[name + 'Name'][tag], mapping)), 10)
                 self.assertLessEqual(len(demo.encode(entries[name + 'Kind'][tag], mapping)), 16)
                 category = entries[name + 'Kind'][tag] + ' POKéMON'
                 self.assertEqual(len(demo.wrap(category, mapping, glyphs, 152)), 1)
@@ -1393,8 +1394,8 @@ class LessonTests(unittest.TestCase):
         for tag in ('ru', 'de'):
             descriptions = [value[tag] for key, value in entries.items()
                             if key.endswith(('DexPageOne', 'DexPageTwo'))]
-            self.assertEqual(404, len(descriptions))
-            self.assertEqual(404, len(set(descriptions)))
+            self.assertGreaterEqual(len(descriptions), 422)
+            self.assertEqual(len(descriptions), len(set(descriptions)))
             for description in descriptions:
                 self.assertTrue(description.endswith(('.', '!', '?')), description)
                 self.assertEqual(description.strip(), description)

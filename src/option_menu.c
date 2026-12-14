@@ -344,8 +344,8 @@ static u8 TextSpeed_ProcessInput(u8 selection)
 
 #if LEARNER_DEMO
 #define TEXTSPEED_SLOW_LEFT (112)
-#define TEXTSPEED_MIX_LEFT (158)
-#define TEXTSPEED_FAST_LEFT (202)
+#define TEXTSPEED_MIX_LEFT (144)
+#define TEXTSPEED_FAST_LEFT (176)
 #elif ENGLISH
 #define TEXTSPEED_SLOW_LEFT (120)
 #define TEXTSPEED_MIX_LEFT (155)

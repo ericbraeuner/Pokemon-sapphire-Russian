@@ -373,6 +373,67 @@ def literal_lz(data):
     return result
 
 
+NAMING_SHEETS = {
+    'back_button': ('Back', (9, 5, 32, 13), 11, 2, 10, 'СТЕР.', 'LÖSCH'),
+    'lower_text': ('Lower', (0, 0, 24, 8), 15, 2, 4, 'стр.', 'klein'),
+    'upper_text': ('Upper', (0, 0, 24, 8), 7, 2, 6, 'ЗАГЛ.', 'GROSS'),
+    'others_text': ('Symbols', (0, 0, 24, 8), 9, 2, 8, 'ЗНАК', 'SYM.'),
+}
+
+
+def draw_naming_caption(sheet, rect, text, latin, cyrillic, font, ink, shadow):
+    left, top, right, bottom = rect
+    glyphs = [small_glyph(char, latin, cyrillic, font) for char in text]
+    width = sum(len(letter[0]) + 1 for letter in glyphs)
+    if width > right - left:
+        raise ValueError(f'Naming screen caption is too wide: {text}')
+    x = left + (right - left - width) // 2
+    for letter in glyphs:
+        y = bottom - 1 - len(letter)
+        for dy, row in enumerate(letter):
+            for dx, pixel in enumerate(row):
+                if pixel:
+                    sheet.putpixel((x + dx + 1, y + dy + 1), shadow)
+        for dy, row in enumerate(letter):
+            for dx, pixel in enumerate(row):
+                if pixel:
+                    sheet.putpixel((x + dx, y + dy), ink)
+        x += len(letter[0]) + 1
+
+
+def render_naming_sheets(tag):
+    latin = demo.load_charmap()
+    _, cyrillic = demo.load_font()
+    folder = demo.ROOT / 'graphics/naming_screen'
+    with Image.open(demo.ROOT / 'graphics/fonts/font0_lat.png') as font:
+        for source, (name, rect, background, ink, shadow, ru, de) in NAMING_SHEETS.items():
+            with Image.open(folder / (source + '.png')) as original:
+                sheet = original.copy()
+            sheet.paste(background, rect)
+            draw_naming_caption(sheet, rect, ru if tag == 'ru' else de,
+                                latin, cyrillic, font, ink, shadow)
+            if source == 'back_button':
+                hint = (2, 15, 38, 23)
+                sheet.paste(1, hint)
+                draw_naming_caption(sheet, hint, 'B', latin, cyrillic, font, 3, 13)
+            yield name, sheet
+
+        with Image.open(folder / 'menu.png') as original:
+            sheet = original.copy()
+        # BG3's bottom row assembles tiles 0x15 through 0x1f into the A hint.
+        strip = Image.new('P', (88, 8))
+        background = sheet.crop((8, 0, 16, 8))
+        for column in range(11):
+            strip.paste(background, (column * 8, 0))
+        draw_naming_caption(strip, (0, 0, 88, 8),
+                            'A: ВЫБРАТЬ' if tag == 'ru' else 'A: AUSWÄHLEN',
+                            latin, cyrillic, font, 12, 13)
+        for column, tile in enumerate(range(0x15, 0x20)):
+            sheet.paste(strip.crop((column * 8, 0, column * 8 + 8, 8)),
+                        (tile % 8 * 8, tile // 8 * 8))
+        yield 'Menu', sheet
+
+
 def generate():
     parts = []
     for kind, (_, name, _) in SHEETS.items():
@@ -386,6 +447,9 @@ def generate():
             parts.append('\t.balign 4\n' + demo.assembly_bytes(
                 'gLearner' + name + tag.title(), data))
     for tag in ('ru', 'de'):
+        for name, sheet in render_naming_sheets(tag):
+            parts.append('\t.balign 4\n' + demo.assembly_bytes(
+                'gLearnerNaming' + name + tag.title(), tile_bytes(sheet)))
         data = literal_lz(tile_bytes(render_area_unknown(tag)))
         parts.append('\t.balign 4\n' + demo.assembly_bytes(
             'gLearnerAreaUnknownTiles' + tag.title(), data))

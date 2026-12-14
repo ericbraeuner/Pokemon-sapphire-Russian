@@ -1598,8 +1598,41 @@ static void DisplaySentToPCMessage(void)
     MenuPrintMessageDefaultCoords(gStringVar4);
 }
 
+#if LEARNER_DEMO
+extern const u8 gLearnerNamingBackRu[], gLearnerNamingBackDe[];
+extern const u8 gLearnerNamingLowerRu[], gLearnerNamingLowerDe[];
+extern const u8 gLearnerNamingUpperRu[], gLearnerNamingUpperDe[];
+extern const u8 gLearnerNamingSymbolsRu[], gLearnerNamingSymbolsDe[];
+extern const u8 gLearnerNamingMenuRu[], gLearnerNamingMenuDe[];
+
+static const u8 *const sLearnerNamingSheets[][2] =
+{
+    [0] = {gLearnerNamingBackRu, gLearnerNamingBackDe},
+    [4] = {gLearnerNamingLowerRu, gLearnerNamingLowerDe},
+    [5] = {gLearnerNamingUpperRu, gLearnerNamingUpperDe},
+    [6] = {gLearnerNamingSymbolsRu, gLearnerNamingSymbolsDe},
+};
+#endif
+
 static void sub_80B753C(void)
 {
+#if LEARNER_DEMO
+    u8 language = Learner_GetLanguage();
+    u8 i;
+    struct SpriteSheet sheet;
+
+    if (language == 1 || language == 2)
+    {
+        for (i = 0; gUnknown_083CE6A0[i].data != NULL; i++)
+        {
+            sheet = gUnknown_083CE6A0[i];
+            if (i < ARRAY_COUNT(sLearnerNamingSheets) && sLearnerNamingSheets[i][language - 1] != NULL)
+                sheet.data = sLearnerNamingSheets[i][language - 1];
+            LoadSpriteSheet(&sheet);
+        }
+    }
+    else
+#endif
     LoadSpriteSheets(gUnknown_083CE6A0);
     LoadSpritePalettes(gUnknown_083CE708);
 }
@@ -1612,8 +1645,19 @@ static void sub_80B7558(void)
 
 static void sub_80B7568(void)
 {
+#if LEARNER_DEMO
+    const u8 *tiles = gNamingScreenMenu_Gfx;
+    u8 language = Learner_GetLanguage();
+    if (language == 1)
+        tiles = gLearnerNamingMenuRu;
+    else if (language == 2)
+        tiles = gLearnerNamingMenuDe;
+    DmaCopy16Defvars(3, tiles, (void *)(VRAM + gMenuMessageBoxContentTileOffset * 32), 0x800);
+    DmaCopy16Defvars(3, tiles, (void *)(VRAM + 0x8000 + gMenuMessageBoxContentTileOffset * 32), 0x800);
+#else
     DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + gMenuMessageBoxContentTileOffset * 32), 0x800);
     DmaCopy16Defvars(3, gNamingScreenMenu_Gfx, (void *)(VRAM + 0x8000 + gMenuMessageBoxContentTileOffset * 32), 0x800);
+#endif
 }
 
 static void sub_80B75B0(void)

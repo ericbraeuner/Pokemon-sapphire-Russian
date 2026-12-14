@@ -46,7 +46,11 @@ Guided mode showed the English control tips before Birch. Immersion skipped
 those tips. Birch's dialogue, the gender prompt, and the custom-name heading
 used the chosen language. German C2 immersion was also played into the
 opening field scene and its three settings were verified after new-game
-initialization. The keyboard's stock control captions still show English.
+initialization.
+
+A follow-up emulator pass checked the localized A and B action captions
+and cycled through the letter and symbol pages in both languages. The
+physical SELECT and START labels still match the controller buttons.
 
 ## Dialogue dictionary shortcut
 

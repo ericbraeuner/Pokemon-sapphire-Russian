@@ -538,3 +538,12 @@ regions, including a gendered Nidoran, a species with a long name or category,
 and a species with a three-digit weight. Check both pages in both languages
 and confirm that turning the page and returning to the list preserve the
 selected entry.
+
+Headless mGBA spot check on `a38a49195` used a disposable copy of the
+National Pokédex save and added seen/caught flags only in emulator memory.
+Bulbasaur displayed both Russian pages. Nidoran♀ displayed both pages in
+Russian and German, retained its gender mark, and reopened at the same
+list entry after switching languages. German Onix displayed 210,0 kg
+and German Tyranitar displayed 202,0 kg. The values had visible spacing
+and stayed within the panel. The German period sat on the baseline on
+both page badges.

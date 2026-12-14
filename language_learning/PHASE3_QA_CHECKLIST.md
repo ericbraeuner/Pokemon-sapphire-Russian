@@ -523,3 +523,18 @@ Bisasam and measurements of 0,7 m and 6,9 kg. The revised tilemap cleared
 the original HT and WT labels in both languages. Recheck the German badge
 period and the spacing between Russian labels and values after the layout
 adjustment.
+
+## National Pokédex coverage
+
+Build `a38a49195` links Russian and German categories and both page strings
+for all 386 National Pokédex numbers. The source and linker-map audit checked
+each species' actual category and description switch cases, verified the six
+referenced translation symbols, and checked that a name is available in both
+languages for each species. The stock Sapphire rebuild also matched
+`sapphire.sha1`.
+
+On a disposable National Pokédex save, review several entries from both new
+regions, including a gendered Nidoran, a species with a long name or category,
+and a species with a three-digit weight. Check both pages in both languages
+and confirm that turning the page and returning to the list preserve the
+selected entry.

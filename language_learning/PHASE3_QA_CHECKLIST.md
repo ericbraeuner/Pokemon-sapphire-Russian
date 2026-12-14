@@ -40,6 +40,14 @@ reset followed by Continue. In both directions the Continue screen and
 reopened Learning page matched the saved language and level. The fixture
 had introductory help enabled at new game and kept that history.
 
+On blank saves, headless mGBA also reached custom name entry in all eight
+combinations of Russian and German, A1 and C2, and guided and immersion.
+Guided mode showed the English control tips before Birch. Immersion skipped
+those tips. Birch's dialogue, the gender prompt, and the custom-name heading
+used the chosen language. German C2 immersion was also played into the
+opening field scene and its three settings were verified after new-game
+initialization. The keyboard's stock control captions still show English.
+
 ## Dialogue dictionary shortcut
 
 - In an authored learning dialogue, wait until a page finishes printing and press

@@ -137,6 +137,7 @@ build/learner_demo/lesson.s: language_learning/tools/field_templates.py language
 	$(PYTHON) language_learning/tools/build_demo.py
 
 build/learner_demo/lesson.s: language_learning/tools/graphic_labels.py language_learning/graphic_labels.json graphics/fonts/font0_lat.png graphics/interface/bag_screen.png graphics/interface/money.png graphics/pokedex/menu_search.png $(addprefix graphics/naming_screen/,back_button.png lower_text.png upper_text.png others_text.png menu.png)
+build/learner_demo/lesson.s: language_learning/trainer_classes_ru.json src/data/text/trainer_class_names_en.h src/data/text/trainer_class_names_de.h
 build/learner_demo/lesson.s: graphics/interface/wordgroup_frame.png graphics/interface/wordgroup_indicator.png
 build/learner_demo/lesson.s: graphics/pokedex/menu.png graphics/pokedex/menu2.png graphics/interface/party_menu_misc.png
 build/learner_demo/lesson.s: language_learning/tools/easy_chat.py language_learning/easy_chat_ru.json $(wildcard src/data/text/easy_chat/groups/*/words.h)

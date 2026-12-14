@@ -53,6 +53,19 @@ def encode(text, mapping, font, fragment=False):
         raise ValueError('Battle template too long')
     return data
 
+def trainer_classes():
+    russian = demo.validate.load(demo.ROOT / 'language_learning/trainer_classes_ru.json')['classes']
+    directory = demo.ROOT / 'src/data/text'
+    stock = {}
+    for tag in ('en', 'de'):
+        source = (directory / f'trainer_class_names_{tag}.h').read_text(encoding='utf-8')
+        stock[tag] = re.findall(r'\b_\("([^"]+)"\)', source)
+    if len(russian) != len(stock['en']) or len(russian) != len(stock['de']):
+        raise ValueError('Trainer class catalogues disagree')
+    for ru, de in zip(russian, stock['de']):
+        yield ru, de.replace('{PKMN}-', '').rstrip(',').title()
+
+
 def generate(russian, latin):
     entries = demo.validate.load(demo.ROOT / 'language_learning/battle.json')
     source = (demo.ROOT / 'src/data/battle_strings_en.h').read_text()
@@ -86,6 +99,13 @@ def generate(russian, latin):
             parts.append(demo.assembly_bytes(label, encode(entry[tag], mapping, font)))
             labels.append(label)
         table.append('\t.4byte ' + ', '.join([pointer] + labels))
+    for index, (ru, de) in enumerate(trainer_classes()):
+        labels = []
+        for tag, text, mapping, font in [('ru', ru, russian, 0), ('de', de, latin, 3)]:
+            label = f'LearnerTrainerClass_{index}_{tag}'
+            parts.append(demo.assembly_bytes(label, encode(text, mapping, font)))
+            labels.append(label)
+        table.append('\t.4byte ' + ', '.join([f'gTrainerClassNames + 13 * {index}'] + labels))
     ui = demo.validate.load(demo.ROOT / 'language_learning/ui.json')
     summary = (demo.ROOT / 'src/pokemon_summary_screen.c').read_text(encoding='utf-8')
     ability_function = summary.split('static const u8 *SummaryAbilityName(u8 ability)', 2)[2]

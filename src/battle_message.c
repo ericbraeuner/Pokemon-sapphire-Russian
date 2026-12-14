@@ -12,6 +12,7 @@
 #include "event_data.h"
 #include "constants/items.h"
 #include "constants/species.h"
+#include "constants/trainers.h"
 #include "pokemon.h"
 #include "data2.h"
 #include "text.h"
@@ -488,6 +489,8 @@ extern u8 *de_sub_8041024(s32, u32);
 #endif
 
 #if LEARNER_DEMO
+static const u8 sRouteTwinsStockName[] = _("AMY & LIV");
+
 const u8 *Learner_BattleSpeciesName(struct Pokemon *mon, const u8 *nickname)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES);
@@ -797,7 +800,21 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
                     toCpy = text;
                 }
                 else
+                {
                     toCpy = gTrainers[gTrainerBattleOpponent].trainerName;
+#if LEARNER_DEMO
+                    if (Learner_GetLanguage())
+                    {
+                        u8 pic = gTrainers[gTrainerBattleOpponent].trainerPic;
+                        if (pic == TRAINER_PIC_MAY)
+                            toCpy = LEARNER_UI(Learner_GetLanguage(), RivalMayName);
+                        else if (pic == TRAINER_PIC_BRENDAN)
+                            toCpy = LEARNER_UI(Learner_GetLanguage(), RivalBrendanName);
+                        else if (pic == TRAINER_PIC_TWINS && StringCompare(toCpy, sRouteTwinsStockName) == 0)
+                            toCpy = LEARNER_UI(Learner_GetLanguage(), RouteTwinsName);
+                    }
+#endif
+                }
                 break;
             case B_TXT_LINK_PLAYER_NAME: // link player name?
                 toCpy = gLinkPlayers[multiplayerID].name;

@@ -69,6 +69,14 @@ starter name. The healthbox borders and gender marks remained visible.
 A separate Russian run with the starter nicknamed SPARK retained that
 nickname in the healthbox, send-out message, and move text.
 
+On Route 103, mGBA verified the rival's opening dialogue and starter
+send-out and the twins' double battle. The battle captions used Тренер
+Мэй / Trainer Maike and Близнецы Эми и Лив / Zwil. Nora und Jo. The
+German field dialogue now introduces Nora and Jo under the same names.
+Plusle and Minun displayed in the selected language in the smaller
+healthboxes. The double-battle sentence still uses a singular verb for
+the twins and needs a plural form.
+
 ## Dialogue dictionary shortcut
 
 - In an authored learning dialogue, wait until a page finishes printing and press

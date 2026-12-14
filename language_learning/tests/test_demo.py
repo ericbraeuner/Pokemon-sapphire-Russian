@@ -1079,6 +1079,9 @@ class LessonTests(unittest.TestCase):
         self.assertEqual(77, len(ability_rows))
         self.assertTrue(any('ABILITY_OVERGROW' in row for row in ability_rows))
         self.assertTrue(any('ABILITY_AIR_LOCK' in row for row in ability_rows))
+        trainer_class_rows = [row for row in table if 'gTrainerClassNames + 13 * ' in row]
+        self.assertEqual(58, len(trainer_class_rows))
+        self.assertIn('gTrainerClassNames + 13 * 46', trainer_class_rows[46])
         names = validate.load(demo.ROOT / 'language_learning/battle_names.json')
         moves = {key for key in names if key.startswith('MOVE_')}
         move_constants = set(re.findall(

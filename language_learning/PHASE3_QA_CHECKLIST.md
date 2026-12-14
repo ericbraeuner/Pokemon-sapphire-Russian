@@ -63,6 +63,12 @@ prompt, and the opening move text were localized in Russian and German.
 Both languages still displayed the stock TORCHIC and POOCHYENA names
 in the battle healthboxes and used TORCHIC in the send-out message.
 
+The follow-up build displayed Торчик and Пучиена in Russian and Flemmli
+and Fiffyen in German. The send-out and move messages used the localized
+starter name. The healthbox borders and gender marks remained visible.
+A separate Russian run with the starter nicknamed SPARK retained that
+nickname in the healthbox, send-out message, and move text.
+
 ## Dialogue dictionary shortcut
 
 - In an authored learning dialogue, wait until a page finishes printing and press

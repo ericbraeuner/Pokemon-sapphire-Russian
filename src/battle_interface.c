@@ -1515,9 +1515,62 @@ void sub_8045180(struct Sprite *sprite)
     sprite->y2 = gSprites[spriteId].y2;
 }
 
+#if LEARNER_DEMO
+static u8 *CopyHealthboxSpeciesName(u8 *dst, const u8 *name)
+{
+    u8 *end = dst;
+    while (*name != EOS)
+    {
+        u8 length = *name == EXT_CTRL_CODE_BEGIN ? GetExtCtrlCodeLength(name[1]) + 1 : 1;
+        u8 i;
+        for (i = 0; i < length; i++)
+            end[i] = name[i];
+        end[length] = EOS;
+        if (sub_80034EC(dst) > 48)
+            break;
+        end += length;
+        name += length;
+    }
+    *end++ = EXT_CTRL_CODE_BEGIN;
+    *end++ = 7; // Restore the healthbox font before printing the gender mark.
+    return end;
+}
+
+static void AlignHealthboxSpeciesName(u8 *tiles, u8 width)
+{
+    const u32 *border = (const u32 *)GetHealthboxElementGfxPtr(0x2B);
+    u8 tile;
+
+    for (tile = 0; tile < 7; tile++)
+    {
+        u32 *rows = (u32 *)(tiles + tile * 64);
+        u8 left = tile * 8;
+        u32 mask = 0;
+        s8 row;
+
+        if (width >= left + 8)
+            mask = 0xFFFFFFFF;
+        else if (width > left)
+            mask = (1UL << ((width - left) * 4)) - 1;
+        // Only the proportional species name needs lowering. Keep the
+        // stock gender sign at its original height and restore the border.
+        for (row = 15; row >= 4; row--)
+            rows[row] = (rows[row] & ~mask) | (rows[row - 3] & mask);
+        for (row = 0; row < 4; row++)
+            rows[row] = border[row];
+    }
+}
+#endif
+
 /*static*/ void sub_80451A0(u8 a, struct Pokemon *pkmn)
 {
+#if LEARNER_DEMO
+    const u8 *displayName;
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
+    u8 displayWidth = 0;
+#else
     u8 nickname[POKEMON_NAME_LENGTH];
+#endif
     u8 gender;
     u16 species;
     u8 language;
@@ -1529,7 +1582,17 @@ void sub_8045180(struct Sprite *sprite)
     StringCopy(gDisplayedStringBattle, gUnknown_0820A8B0);
     GetMonData(pkmn, MON_DATA_NICKNAME, nickname);
     StringGetEnd10(nickname);
-    ptr = StringCopy(gDisplayedStringBattle + 3, nickname);
+#if LEARNER_DEMO
+    displayName = Learner_BattleSpeciesName(pkmn, nickname);
+    if (displayName != nickname)
+    {
+        ptr = CopyHealthboxSpeciesName(gDisplayedStringBattle + 3, displayName);
+        *ptr = EOS;
+        displayWidth = sub_80034EC(gDisplayedStringBattle + 3);
+    }
+    else
+#endif
+        ptr = StringCopy(gDisplayedStringBattle + 3, nickname);
     ptr[0] = EXT_CTRL_CODE_BEGIN;
     ptr[1] = 3;
     ptr[2] = 2;
@@ -1599,8 +1662,13 @@ void sub_8045180(struct Sprite *sprite)
         }
     }
 
-    for (; i < _7; i++)
-        CpuCopy32(GetHealthboxElementGfxPtr(0x2B), ptr + 64 * i, 32);
+#if LEARNER_DEMO
+    if (displayName != nickname)
+        AlignHealthboxSpeciesName(ptr, displayWidth);
+    else
+#endif
+        for (; i < _7; i++)
+            CpuCopy32(GetHealthboxElementGfxPtr(0x2B), ptr + 64 * i, 32);
 
     if (GetBattlerSide(gSprites[a].data[6]) == 0 && !IsDoubleBattle())
     {

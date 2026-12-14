@@ -4,6 +4,8 @@
 #define LEARNER_FIELD_DICTIONARY_CONTEXT 0xFFFE
 #define LEARNER_FIELD_DICTIONARY_CONTEXT_BASE 0x1000
 const u8 *LearnerDexSpeciesName(u16 dexNum, const u8 *fallback);
+struct Pokemon;
+const u8 *Learner_BattleSpeciesName(struct Pokemon *mon, const u8 *nickname);
 #define LEARNER_DECLARE(name) \
     extern const u8 LearnerUI_ru_##name[]; \
     extern const u8 LearnerUI_de_##name[];

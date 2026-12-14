@@ -11,6 +11,7 @@
 #include "item.h"
 #include "event_data.h"
 #include "constants/items.h"
+#include "constants/species.h"
 #include "pokemon.h"
 #include "data2.h"
 #include "text.h"
@@ -486,7 +487,46 @@ extern u8 *de_sub_8073174(u8 *, const u8 *);
 extern u8 *de_sub_8041024(s32, u32);
 #endif
 
+#if LEARNER_DEMO
+const u8 *Learner_BattleSpeciesName(struct Pokemon *mon, const u8 *nickname)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    if (species > SPECIES_NONE && species <= NUM_SPECIES
+     && StringCompare(nickname, gSpeciesNames[species]) == 0)
+        return LearnerDexSpeciesName(SpeciesToNationalPokedexNum(species), nickname);
+    return nickname;
+}
+#define BATTLE_DISPLAY_NAME(mon, nickname) Learner_BattleSpeciesName(mon, nickname)
+#else
+#define BATTLE_DISPLAY_NAME(mon, nickname) (nickname)
+#endif
+
 #ifdef ENGLISH
+#if LEARNER_DEMO
+#define HANDLE_NICKNAME_STRING_CASE(bank, monIndex)                     \
+    if (GetBattlerSide(bank) != 0)                                         \
+    {                                                                   \
+        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)                     \
+            toCpy = LEARNER_BATTLE(BattleText_Foe);                   \
+        else                                                            \
+            toCpy = LEARNER_BATTLE(BattleText_Wild);                  \
+        while (*toCpy != EOS)                                           \
+        {                                                               \
+            dst[dstID] = *toCpy;                                        \
+            dstID++;                                                    \
+            toCpy++;                                                    \
+        }                                                               \
+        GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
+        StringGetEnd10(text);                                           \
+        toCpy = BATTLE_DISPLAY_NAME(&gEnemyParty[monIndex], text);       \
+    }                                                                   \
+    else                                                                \
+    {                                                                   \
+        GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+        StringGetEnd10(text);                                           \
+        toCpy = BATTLE_DISPLAY_NAME(&gPlayerParty[monIndex], text);      \
+    }
+#else
 #define HANDLE_NICKNAME_STRING_CASE(bank, monIndex)                     \
     if (GetBattlerSide(bank) != 0)                                         \
     {                                                                   \
@@ -508,6 +548,7 @@ extern u8 *de_sub_8041024(s32, u32);
     }                                                                   \
     StringGetEnd10(text);                                               \
     toCpy = text;
+#endif
 #else
 #define HANDLE_NICKNAME_STRING_CASE(bank, monIndex)                     \
     if (GetBattlerSide(bank) != 0)                                         \
@@ -584,47 +625,57 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
             case B_TXT_PLAYER_MON1_NAME: // first player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(0)]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(0)]], text);
                 break;
             case B_TXT_OPPONENT_MON1_NAME: // first enemy poke name
                 GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(1)]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(1)]], text);
                 break;
             case B_TXT_PLAYER_MON2_NAME: // second player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(2)]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(2)]], text);
                 break;
             case B_TXT_OPPONENT_MON2_NAME: // second enemy poke name
                 GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(3)]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(3)]], text);
                 break;
             case B_TXT_LINK_PLAYER_MON1_NAME: // link first player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gPlayerParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id]], text);
                 break;
             case B_TXT_LINK_OPPONENT_MON1_NAME: // link first opponent poke name
                 GetMonData(&gEnemyParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id ^ 1]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gEnemyParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id ^ 1]], text);
                 break;
             case B_TXT_LINK_PLAYER_MON2_NAME: // link second player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id ^ 2]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gPlayerParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id ^ 2]], text);
                 break;
             case B_TXT_LINK_OPPONENT_MON2_NAME: // link second opponent poke name
                 GetMonData(&gEnemyParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id ^ 3]], MON_DATA_NICKNAME, text);
                 StringGetEnd10(text);
-                toCpy = text;
+                toCpy = BATTLE_DISPLAY_NAME(&gEnemyParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerID].id ^ 3]], text);
                 break;
             case B_TXT_ATK_NAME_WITH_PREFIX_MON1: // attacker name with prefix, only bank 0/1
                 HANDLE_NICKNAME_STRING_CASE(gBattlerAttacker, gBattlerPartyIndexes[GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) & 1)])
                 break;
             case B_TXT_ATK_PARTNER_NAME: // attacker partner name, only bank 0/1
+#if LEARNER_DEMO
+                {
+                    u8 index = gBattlerPartyIndexes[GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) & 1) + 2];
+                    struct Pokemon *mon = GetBattlerSide(gBattlerAttacker) == 0
+                        ? &gPlayerParty[index] : &gEnemyParty[index];
+                    GetMonData(mon, MON_DATA_NICKNAME, text);
+                    StringGetEnd10(text);
+                    toCpy = BATTLE_DISPLAY_NAME(mon, text);
+                }
+#else
                 if (GetBattlerSide(gBattlerAttacker) == 0)
                     GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(GetBattlerPosition(gBattlerAttacker) & 1) + 2]], MON_DATA_NICKNAME, text);
                 else
@@ -632,6 +683,7 @@ u32 BattleStringExpandPlaceholders(const u8* src, u8* dst)
 
                 StringGetEnd10(text);
                 toCpy = text;
+#endif
                 break;
             case B_TXT_ATK_NAME_WITH_PREFIX: // attacker name with prefix
                 HANDLE_NICKNAME_STRING_CASE(gBattlerAttacker, gBattlerPartyIndexes[gBattlerAttacker])
@@ -898,7 +950,19 @@ void ExpandBattleTextBuffPlaceholders(u8* src, u8* dst)
             srcID += 2;
             break;
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
-#ifdef ENGLISH
+#if LEARNER_DEMO
+            {
+                u8 index = src[srcID + 2];
+                bool8 foe = GetBattlerSide(src[srcID + 1]) != 0;
+                struct Pokemon *mon = foe ? &gEnemyParty[index] : &gPlayerParty[index];
+                if (foe)
+                    StringAppend(dst, LEARNER_BATTLE(gBattleTypeFlags & BATTLE_TYPE_TRAINER
+                                                  ? BattleText_Foe : BattleText_Wild));
+                GetMonData(mon, MON_DATA_NICKNAME, text);
+                StringGetEnd10(text);
+                StringAppend(dst, BATTLE_DISPLAY_NAME(mon, text));
+            }
+#elif defined(ENGLISH)
             if (GetBattlerSide(src[srcID + 1]) == 0)
             {
                 GetMonData(&gPlayerParty[src[srcID + 2]], MON_DATA_NICKNAME, text);
@@ -938,15 +1002,31 @@ void ExpandBattleTextBuffPlaceholders(u8* src, u8* dst)
             srcID += 2;
             break;
         case B_BUFF_SPECIES: // species name
+#if LEARNER_DEMO
+            hword = T1_READ_16(&src[srcID + 1]);
+            GetSpeciesName(text, hword);
+            StringCopy(dst, LearnerDexSpeciesName(SpeciesToNationalPokedexNum(hword), text));
+#else
             GetSpeciesName(dst, T1_READ_16(&src[srcID + 1]));
+#endif
             srcID += 3;
             break;
         case B_BUFF_MON_NICK: // poke nick without prefix
+#if LEARNER_DEMO
+            {
+                struct Pokemon *mon = GetBattlerSide(src[srcID + 1]) == 0
+                    ? &gPlayerParty[src[srcID + 2]] : &gEnemyParty[src[srcID + 2]];
+                GetMonData(mon, MON_DATA_NICKNAME, text);
+                StringGetEnd10(text);
+                StringCopy(dst, BATTLE_DISPLAY_NAME(mon, text));
+            }
+#else
             if (GetBattlerSide(src[srcID + 1]) == 0)
                 GetMonData(&gPlayerParty[src[srcID + 2]], MON_DATA_NICKNAME, dst);
             else
                 GetMonData(&gEnemyParty[src[srcID + 2]], MON_DATA_NICKNAME, dst);
             StringGetEnd10(dst);
+#endif
             srcID += 3;
             break;
         case B_BUFF_NEGATIVE_FLAVOR: // flavour table

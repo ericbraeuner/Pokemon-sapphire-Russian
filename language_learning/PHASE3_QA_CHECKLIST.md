@@ -52,6 +52,17 @@ A follow-up emulator pass checked the localized A and B action captions
 and cycled through the letter and symbol pages in both languages. The
 physical SELECT and START labels still match the controller buttons.
 
+On build `1feb71286`, typing AB, deleting B, and confirming A worked
+in both languages. The keyboard and menu highlights cleared on return
+to Birch's dialogue. The stock Sapphire rebuild matched its reference
+SHA-1 after the naming changes.
+
+The Route 101 fixture loaded through an ordinary map warp on Continue
+and started with an empty party. Birch's briefcase, Torchic's selection
+prompt, and the opening move text were localized in Russian and German.
+Both languages still displayed the stock TORCHIC and POOCHYENA names
+in the battle healthboxes and used TORCHIC in the send-out message.
+
 ## Dialogue dictionary shortcut
 
 - In an authored learning dialogue, wait until a page finishes printing and press

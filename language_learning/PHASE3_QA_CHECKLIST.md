@@ -29,9 +29,16 @@ start a new disposable save.
   help mode remain selected.
 - Open the START menu and select Learning (`Учёба` / `Lernen`). Confirm the
   language, CEFR level, introductory-help setting, exposure count, and dictionary
-  count. Use up/down and left/right to change each of the first three rows;
-  confirm the page redraws in the new language, then save and continue to verify
-  the choices persist. The two counters must not be editable.
+  count. Use up/down and left/right to change the language and CEFR level.
+  Confirm the page redraws in the new language, then save and continue to
+  verify the choices persist. Introductory-help history and both counters
+  are read-only.
+
+Headless mGBA on `a15268ae0` verified Russian A2 → German B1 and German B1
+→ Russian A2 using the Learning page, the in-game save command, and a
+reset followed by Continue. In both directions the Continue screen and
+reopened Learning page matched the saved language and level. The fixture
+had introductory help enabled at new game and kept that history.
 
 ## Dialogue dictionary shortcut
 
